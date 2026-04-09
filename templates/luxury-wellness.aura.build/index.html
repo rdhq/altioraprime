@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Serenique — Calm Luxury</title>
+<!-- Babel Standalone for client-side JSX transformation -->
+<script src="assets/babel_b7b6cb480006.js"></script>
+<!-- Tailwind CSS -->
+<script src="assets/resource_3fa48481346f.es"></script>
+<!-- Iconify Web Component Runtime -->
+<script src="assets/iconify-icon_7dfa06d0e22a.js"></script>
+<!-- GSAP Runtime -->
+<script src="assets/gsap_5a2a3eb0b359.js"></script>
+<script src="assets/ScrollTrigger_c8f1698c3c32.js"></script>
+<!-- Import Map for ESM Dependencies -->
+<script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1?dev",
+          "react/": "https://esm.sh/react@18.3.1&dev/",
+          "react-dom": "https://esm.sh/react-dom@18.3.1?dev",
+          "react-dom/": "https://esm.sh/react-dom@18.3.1&dev/",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?dev",
+          "three": "https://esm.sh/three@0.177.0",
+          "three/": "https://esm.sh/three@0.177.0/",
+          "lucide-react": "https://esm.sh/lucide-react@0.462.0?external=react,react-dom",
+          "unicornstudio-react": "https://esm.sh/unicornstudio-react@2.1.4-1?external=react,react-dom"
+        }
+      }
+    </script>
+<!-- Load ESM Modules and Expose Globally -->
+<script type="module">
+      // DEBUG flag - set to false for production to silence logs
+      const DEBUG = false;
+      window.__PREVIEW_DEBUG = DEBUG;
+      window.__externalESMModules =
+        window.__externalESMModules || Object.create(null);
+      const getExternalModuleDefault = (loadedModule) => {
+        if (!loadedModule) {
+          return loadedModule;
+        }
+
+        if (
+          (typeof loadedModule === "object" ||
+            typeof loadedModule === "function") &&
+          Object.prototype.hasOwnProperty.call(loadedModule, "default")
+        ) {
+          return loadedModule.default;
+        }
+
+        if (
+          loadedModule?.gsap &&
+          typeof loadedModule.gsap.context === "function"
+        ) {
+          return loadedModule.gsap;
+        }
+
+        return loadedModule;
+      };
+      const normalizeExternalModule = (loadedModule) => ({
+        ...(loadedModule || {}),
+        default: getExternalModuleDefault(loadedModule),
+        __esModule: true,
+      });
+      const createGsapModule = () =>
+        normalizeExternalModule({
+          ...(window.gsap || {}),
+          default: window.gsap,
+          gsap: window.gsap,
+          ScrollTrigger: window.ScrollTrigger,
+        });
+      const createGsapScrollTriggerModule = () =>
+        normalizeExternalModule({
+          ...(window.ScrollTrigger || {}),
+          default: window.ScrollTrigger,
+          ScrollTrigger: window.ScrollTrigger,
+          gsap: window.gsap,
+        });
+      const PREVIEW_SOURCE_PATH_ATTRIBUTE = "data-aura-source-path";
+      const PREVIEW_SOURCE_LINE_ATTRIBUTE = "data-aura-source-line";
+      const PREVIEW_SOURCE_COLUMN_ATTRIBUTE = "data-aura-source-column";
+      const PREVIEW_COMPONENT_NAME_ATTRIBUTE = "data-aura-component-name";
+      const PREVIEW_SOURCE_TAG_ATTRIBUTE = "data-aura-source-tag";
+      const PREVIEW_GENERIC_COMPONENT_TAGS = new Set([
+        "Component",
+        "Tag",
+        "Element",
+      ]);
+      const normalizePreviewSourcePath = (value) => {
+        if (typeof value !== "string") {
+          return null;
+        }
+
+        const normalized = value.replace(/^\/+/, "").trim();
+        return normalized || null;
+      };
+      const normalizePreviewComponentName = (value) => {
+        if (typeof value !== "string") {
+          return null;
+        }
+
+        let normalized = value.trim();
+        if (!normalized) {
+          return null;
+        }
+
+        const wrappedNameMatch = normalized.match(
+          /^(?:ForwardRef|Memo)\((.+)\)$/,
+        );
+        if (wrappedNameMatch?.[1]) {
+          normalized = wrappedNameMatch[1].trim();
+        }
+
+        if (
+          normalized.endsWith("WithRef") &&
+          normalized.length > "WithRef".length
+        ) {
+          normalized = normalized.slice(0, -"WithRef".length).trim();
+        }
+
+        if (!normalized || /^anonymous$/i.test(normalized)) {
+          return null;
+        }
+
+        return normalized;
+      };
+      const getPreviewCurrentOwnerType = (ReactModule) =>
+        ReactModule?.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED
+          ?.ReactCurrentOwner?.current?.type || null;
+      const getPreviewOwnerComponentName = (ReactModule) => {
+        const ownerType = getPreviewCurrentOwnerType(ReactModule);
+
+        if (!ownerType || typeof ownerType === "string") {
+          return null;
+        }
+
+        if (typeof ownerType === "function") {
+          return normalizePreviewComponentName(
+            ownerType.displayName || ownerType.name || "",
+          );
+        }
+
+        if (typeof ownerType === "object") {
+          return normalizePreviewComponentName(
+            ownerType.displayName ||
+              ownerType.name ||
+              ownerType.render?.displayName ||
+              ownerType.render?.name ||
+              ownerType.type?.displayName ||
+              ownerType.type?.name ||
+              "",
+          );
+        }
+
+        return null;
+      };
+      const getPreviewModuleSource = (filePath) => {
+        const modules = window.__auraPreviewModules;
+
+        if (!modules || typeof modules !== "object") {
+          return "";
+        }
+
+        return typeof modules[filePath] === "string" ? modules[filePath] : "";
+      };
+      const readPreviewJsxSourceTag = (filePath, lineNumber, columnNumber) => {
+        if (!filePath || !Number.isFinite(lineNumber) || lineNumber <= 0) {
+          return null;
+        }
+
+        const sourceText = getPreviewModuleSource(filePath);
+        if (!sourceText) {
+          return null;
+        }
+
+        const lines = sourceText.split(/\r?\n/);
+        const startLineIndex = Math.max(0, lineNumber - 1);
+        const snippet = lines
+          .slice(startLineIndex, Math.min(lines.length, startLineIndex + 4))
+          .join("\n");
+
+        if (!snippet) {
+          return null;
+        }
+
+        const baseOffset =
+          Number.isFinite(columnNumber) && columnNumber > 0
+            ? columnNumber - 1
+            : 0;
+        const searchStart = Math.max(0, baseOffset - 32);
+        const searchEnd = Math.min(snippet.length, baseOffset + 160);
+        const searchText = snippet.slice(searchStart, searchEnd);
+        const jsxTagPattern =
+          /<\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)/g;
+        let bestMatch = null;
+        let match = null;
+
+        while ((match = jsxTagPattern.exec(searchText)) !== null) {
+          const distance = Math.abs(match.index + searchStart - baseOffset);
+
+          if (!bestMatch || distance < bestMatch.distance) {
+            bestMatch = {
+              tagName: match[1],
+              distance,
+            };
+          }
+        }
+
+        return bestMatch?.tagName || null;
+      };
+      const isIntrinsicPreviewTagMatch = (jsxTag, type) => {
+        if (typeof type !== "string" || typeof jsxTag !== "string") {
+          return false;
+        }
+
+        const normalizedTag = jsxTag.trim();
+        if (!normalizedTag || !/^[a-z]/.test(normalizedTag)) {
+          return false;
+        }
+
+        return normalizedTag.toLowerCase() === String(type).toLowerCase();
+      };
+      const resolvePreviewComponentLabel = ({ type, source, ReactModule }) => {
+        const normalizedFilePath = normalizePreviewSourcePath(
+          source?.fileName || source?.filename || source?.file,
+        );
+        const lineNumber =
+          typeof source?.lineNumber === "number" &&
+          Number.isFinite(source.lineNumber)
+            ? source.lineNumber
+            : null;
+        const columnNumber =
+          typeof source?.columnNumber === "number" &&
+          Number.isFinite(source.columnNumber)
+            ? source.columnNumber
+            : null;
+        const jsxSourceTag =
+          normalizedFilePath && lineNumber
+            ? readPreviewJsxSourceTag(
+                normalizedFilePath,
+                lineNumber,
+                columnNumber,
+              )
+            : null;
+        const ownerComponentName = getPreviewOwnerComponentName(ReactModule);
+        let componentLabel = null;
+
+        if (jsxSourceTag && !isIntrinsicPreviewTagMatch(jsxSourceTag, type)) {
+          componentLabel = PREVIEW_GENERIC_COMPONENT_TAGS.has(jsxSourceTag)
+            ? ownerComponentName || jsxSourceTag
+            : jsxSourceTag;
+        }
+
+        if (
+          !componentLabel &&
+          !jsxSourceTag &&
+          ownerComponentName &&
+          typeof type === "string" &&
+          ownerComponentName.toLowerCase() !== String(type).toLowerCase()
+        ) {
+          componentLabel = ownerComponentName;
+        }
+
+        return {
+          componentLabel,
+          jsxSourceTag,
+          normalizedFilePath,
+          lineNumber,
+          columnNumber,
+        };
+      };
+      const createReactSourceAttributeBridge = (ReactModule) => {
+        if (
+          !ReactModule ||
+          typeof ReactModule.createElement !== "function"
+        ) {
+          return ReactModule;
+        }
+
+        const originalCreateElement = ReactModule.createElement.bind(
+          ReactModule,
+        );
+        const bridgedReactModule = {
+          ...ReactModule,
+        };
+
+        bridgedReactModule.createElement = function auraPreviewCreateElement(
+          type,
+          props,
+          ...children
+        ) {
+          if (!props || typeof props !== "object") {
+            return originalCreateElement(type, props, ...children);
+          }
+
+          const source = props.__source;
+          const nextProps = { ...props };
+          delete nextProps.__source;
+          delete nextProps.__self;
+
+          if (typeof type === "string") {
+            const previewLabelMeta = resolvePreviewComponentLabel({
+              type,
+              source,
+              ReactModule,
+            });
+            const normalizedFilePath = previewLabelMeta.normalizedFilePath;
+
+            if (normalizedFilePath) {
+              nextProps[PREVIEW_SOURCE_PATH_ATTRIBUTE] = normalizedFilePath;
+            }
+
+            if (
+              source &&
+              typeof source.lineNumber === "number" &&
+              Number.isFinite(source.lineNumber)
+            ) {
+              nextProps[PREVIEW_SOURCE_LINE_ATTRIBUTE] = String(
+                source.lineNumber,
+              );
+            }
+
+            if (
+              source &&
+              typeof source.columnNumber === "number" &&
+              Number.isFinite(source.columnNumber)
+            ) {
+              nextProps[PREVIEW_SOURCE_COLUMN_ATTRIBUTE] = String(
+                source.columnNumber,
+              );
+            }
+
+            if (previewLabelMeta.componentLabel) {
+              nextProps[PREVIEW_COMPONENT_NAME_ATTRIBUTE] =
+                previewLabelMeta.componentLabel;
+            }
+
+            if (previewLabelMeta.jsxSourceTag) {
+              nextProps[PREVIEW_SOURCE_TAG_ATTRIBUTE] =
+                previewLabelMeta.jsxSourceTag;
+            }
+          }
+
+          return originalCreateElement(type, nextProps, ...children);
+        };
+
+        bridgedReactModule.default = bridgedReactModule;
+        bridgedReactModule.__auraSourceBridgeInstalled = true;
+        return bridgedReactModule;
+      };
+      function createMissingExternalPlaceholder(specifier) {
+        const ReactModule = window.__reactESM || window.React;
+        let placeholderProxy = null;
+
+        const placeholderTarget = function AuraMissingExternalDependency(
+          firstArg,
+        ) {
+          if (
+            ReactModule &&
+            firstArg &&
+            typeof firstArg === "object" &&
+            !Array.isArray(firstArg)
+          ) {
+            return ReactModule.createElement(ReactModule.Fragment, null);
+          }
+
+          return placeholderProxy;
+        };
+
+        placeholderProxy = new Proxy(placeholderTarget, {
+          apply(target, thisArg, args) {
+            const firstArg = Array.isArray(args) ? args[0] : undefined;
+
+            if (
+              ReactModule &&
+              firstArg &&
+              typeof firstArg === "object" &&
+              !Array.isArray(firstArg)
+            ) {
+              return ReactModule.createElement(ReactModule.Fragment, null);
+            }
+
+            return placeholderProxy;
+          },
+          construct() {
+            return placeholderProxy;
+          },
+          get(target, prop) {
+            if (prop === "__esModule") {
+              return true;
+            }
+
+            if (prop === "default") {
+              return placeholderProxy;
+            }
+
+            if (prop === "then") {
+              return undefined;
+            }
+
+            if (prop === Symbol.toPrimitive) {
+              return () => "";
+            }
+
+            if (prop === "toString") {
+              return () => `[Missing external module: ${specifier}]`;
+            }
+
+            return placeholderProxy;
+          },
+        });
+
+        return placeholderProxy;
+      }
+      function createMissingExternalModuleShim(specifier, error) {
+        const fallbackValue = createMissingExternalPlaceholder(specifier);
+        const shimTarget = {
+          __esModule: true,
+          __auraPreserveModuleProxy: true,
+          __auraMissingExternalSpecifier: specifier,
+          __auraMissingExternalMessage:
+            error instanceof Error ? error.message : String(error || ""),
+          default: fallbackValue,
+        };
+
+        return new Proxy(shimTarget, {
+          get(target, prop) {
+            if (prop in target) {
+              return target[prop];
+            }
+
+            return fallbackValue;
+          },
+        });
+      }
+      const createIconifyReactShim = () => {
+        const ReactModule = window.__reactESM || window.React;
+
+        const renderIcon = (
+          { inline, hFlip, vFlip, flip, children, ...restProps },
+          ref,
+        ) => {
+          const nextProps = {
+            ...restProps,
+            ref,
+          };
+
+          if (inline) {
+            nextProps.inline = true;
+          }
+
+          if (hFlip) {
+            nextProps["h-flip"] = true;
+          }
+
+          if (vFlip) {
+            nextProps["v-flip"] = true;
+          }
+
+          if (flip) {
+            nextProps.flip = flip;
+          }
+
+          return ReactModule.createElement("iconify-icon", nextProps, children);
+        };
+
+        const Icon = ReactModule.forwardRef((props, ref) =>
+          renderIcon(props || {}, ref),
+        );
+        const InlineIcon = ReactModule.forwardRef((props, ref) =>
+          renderIcon({ ...(props || {}), inline: true }, ref),
+        );
+        const loadIcons = async () => [];
+        const addCollection = () => {};
+        const addIcon = () => {};
+
+        return normalizeExternalModule({
+          Icon,
+          InlineIcon,
+          loadIcons,
+          addCollection,
+          addIcon,
+          default: Icon,
+        });
+      };
+
+      if (DEBUG) console.log("🚀 Loading ESM dependencies...");
+
+      try {
+        // Load all dependencies in parallel
+        const [
+          reactModule,
+          reactDomModule,
+          reactDomClientModule,
+          lucideModule,
+          unicornModule,
+        ] = await Promise.all([
+          import("react"),
+          import("react-dom"),
+          import("react-dom/client"),
+          import("lucide-react"),
+          import("unicornstudio-react"),
+        ]);
+
+        // Expose to global scope for require() function
+        const bridgedReactModule =
+          createReactSourceAttributeBridge(reactModule);
+        window.__reactESM = bridgedReactModule;
+        window.__reactDomESM = reactDomModule;
+        window.__reactDomClientESM = reactDomClientModule;
+        window.__lucideReactESM = lucideModule;
+        window.__unicornStudioESM = unicornModule;
+        window.__externalESMModules.react =
+          normalizeExternalModule(bridgedReactModule);
+        window.__externalESMModules["react-dom"] =
+          normalizeExternalModule(reactDomModule);
+        window.__externalESMModules["react-dom/client"] =
+          normalizeExternalModule(reactDomClientModule);
+        window.__externalESMModules["lucide-react"] =
+          normalizeExternalModule(lucideModule);
+        window.__externalESMModules["unicornstudio-react"] =
+          normalizeExternalModule(unicornModule);
+        window.__iconifyReactESM = createIconifyReactShim();
+        window.__externalESMModules["@iconify/react"] =
+          window.__iconifyReactESM;
+        if (window.gsap) {
+          window.__gsapESM = createGsapModule();
+          window.__externalESMModules.gsap = window.__gsapESM;
+        }
+        if (window.ScrollTrigger) {
+          window.__gsapScrollTriggerESM = createGsapScrollTriggerModule();
+          window.__externalESMModules["gsap/ScrollTrigger"] =
+            window.__gsapScrollTriggerESM;
+        }
+
+        // Backward compatibility - expose as UMD-style globals
+        window.React = bridgedReactModule;
+        window.ReactDOM = reactDomModule;
+        window.LucideReact = lucideModule;
+        window.UnicornScene = unicornModule.default || unicornModule;
+
+        if (DEBUG)
+          console.log("✅ ESM modules loaded:", {
+            React: !!window.__reactESM,
+            ReactDOM: !!window.__reactDomESM,
+            ReactDOMClient: !!window.__reactDomClientESM,
+            LucideReact: !!window.__lucideReactESM,
+            LucideExports: Object.keys(lucideModule).length,
+            UnicornStudio: !!window.__unicornStudioESM,
+          });
+
+        // Signal ready
+        window.__esmDepsReady = true;
+        window.dispatchEvent(new Event("esm-deps-ready"));
+      } catch (error) {
+        console.error("❌ Failed to load ESM dependencies:", error);
+        window.dispatchEvent(new Event("esm-deps-error"));
+      }
+    </script>
+<style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #000000;
+        color: white;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+          "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      #root {
+        width: 100%;
+        height: 100vh;
+      }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-0{left:0px}.left-8{left:2rem}.right-0{right:0px}.top-0{top:0px}.top-32{top:8rem}.top-8{top:2rem}.isolate{isolation:isolate}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-auto{margin-left:auto}.mt-0{margin-top:0px}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[1\.4\/1\]{aspect-ratio:1.4/1}.aspect-\[4\/5\]{aspect-ratio:4/5}.aspect-square{aspect-ratio:1 / 1}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.min-h-\[200px\]{min-height:200px}.min-h-screen{min-height:100vh}.w-28{width:7rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-\[90rem\]{max-width:90rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-y-full{--tw-translate-y:-100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.animate-\[fadeIn_0\.5s_ease-out\]{animation:fadeIn 0.5s ease-out}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-rows-\[0fr\]{grid-template-rows:0fr}.grid-rows-\[1fr\]{grid-template-rows:1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-\[\#d8cfbf\] > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(216 207 191 / var(--tw-divide-opacity, 1))}.justify-self-start{justify-self:start}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-sm{border-radius:0.125rem}.border{border-width:1px}.border-x{border-left-width:1px;border-right-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#2f281f\]{--tw-border-opacity:1;border-color:rgb(47 40 31 / var(--tw-border-opacity, 1))}.border-\[\#3a352a\]{--tw-border-opacity:1;border-color:rgb(58 53 42 / var(--tw-border-opacity, 1))}.border-\[\#cfc5b4\]{--tw-border-opacity:1;border-color:rgb(207 197 180 / var(--tw-border-opacity, 1))}.border-\[\#cfc5b4\]\/30{border-color:rgb(207 197 180 / 0.3)}.border-\[\#cfc5b4\]\/50{border-color:rgb(207 197 180 / 0.5)}.border-\[\#d8cfbf\]{--tw-border-opacity:1;border-color:rgb(216 207 191 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/50{border-color:rgb(255 255 255 / 0.5)}.border-white\/70{border-color:rgb(255 255 255 / 0.7)}.bg-\[\#272319\]{--tw-bg-opacity:1;background-color:rgb(39 35 25 / var(--tw-bg-opacity, 1))}.bg-\[\#2d2a21\]{--tw-bg-opacity:1;background-color:rgb(45 42 33 / var(--tw-bg-opacity, 1))}.bg-\[\#2f281f\]{--tw-bg-opacity:1;background-color:rgb(47 40 31 / var(--tw-bg-opacity, 1))}.bg-\[\#2f2a21\]\/40{background-color:rgb(47 42 33 / 0.4)}.bg-\[\#312c22\]{--tw-bg-opacity:1;background-color:rgb(49 44 34 / var(--tw-bg-opacity, 1))}.bg-\[\#3a3527\]\/35{background-color:rgb(58 53 39 / 0.35)}.bg-\[\#e8e1d2\]{--tw-bg-opacity:1;background-color:rgb(232 225 210 / var(--tw-bg-opacity, 1))}.bg-\[\#efe9db\]{--tw-bg-opacity:1;background-color:rgb(239 233 219 / var(--tw-bg-opacity, 1))}.bg-\[\#f2eadc\]{--tw-bg-opacity:1;background-color:rgb(242 234 220 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-black\/35{--tw-gradient-from:rgb(0 0 0 / 0.35) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-black\/20{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(0 0 0 / 0.2) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-black\/45{--tw-gradient-to:rgb(0 0 0 / 0.45) var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:0.5rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pr-10{padding-right:2.5rem}.pr-2{padding-right:0.5rem}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-32{padding-top:8rem}.pt-6{padding-top:1.5rem}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[0\.65rem\]{font-size:0.65rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-7{line-height:1.75rem}.leading-8{line-height:2rem}.leading-\[0\.95\]{line-height:0.95}.leading-\[0\.98\]{line-height:0.98}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.1\]{line-height:1.1}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-\[0\.18em\]{letter-spacing:0.18em}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.text-\[\#2c261e\]{--tw-text-opacity:1;color:rgb(44 38 30 / var(--tw-text-opacity, 1))}.text-\[\#2d261d\]{--tw-text-opacity:1;color:rgb(45 38 29 / var(--tw-text-opacity, 1))}.text-\[\#2f281f\]{--tw-text-opacity:1;color:rgb(47 40 31 / var(--tw-text-opacity, 1))}.text-\[\#4d453c\]{--tw-text-opacity:1;color:rgb(77 69 60 / var(--tw-text-opacity, 1))}.text-\[\#5a5146\]{--tw-text-opacity:1;color:rgb(90 81 70 / var(--tw-text-opacity, 1))}.text-\[\#6c6257\]{--tw-text-opacity:1;color:rgb(108 98 87 / var(--tw-text-opacity, 1))}.text-\[\#6f6558\]{--tw-text-opacity:1;color:rgb(111 101 88 / var(--tw-text-opacity, 1))}.text-\[\#7a7063\]{--tw-text-opacity:1;color:rgb(122 112 99 / var(--tw-text-opacity, 1))}.text-\[\#8d8375\]{--tw-text-opacity:1;color:rgb(141 131 117 / var(--tw-text-opacity, 1))}.text-\[\#efe9db\]{--tw-text-opacity:1;color:rgb(239 233 219 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/45{color:rgb(255 255 255 / 0.45)}.text-white\/50{color:rgb(255 255 255 / 0.5)}.text-white\/60{color:rgb(255 255 255 / 0.6)}.text-white\/75{color:rgb(255 255 255 / 0.75)}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/90{color:rgb(255 255 255 / 0.9)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-20{opacity:0.2}.opacity-70{opacity:0.7}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.duration-700{transition-duration:700ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#2f281f\]:hover{--tw-border-opacity:1;border-color:rgb(47 40 31 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#2f281f\]:hover{--tw-bg-opacity:1;background-color:rgb(47 40 31 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#cfc5b4\]\/20:hover{background-color:rgb(207 197 180 / 0.2)}.hover\:bg-\[\#e8e1d2\]:hover{--tw-bg-opacity:1;background-color:rgb(232 225 210 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#e8e1d2\]\/50:hover{background-color:rgb(232 225 210 / 0.5)}.hover\:bg-transparent:hover{background-color:transparent}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:text-\[\#2f281f\]:hover{--tw-text-opacity:1;color:rgb(47 40 31 / var(--tw-text-opacity, 1))}.hover\:text-\[\#efe9db\]:hover{--tw-text-opacity:1;color:rgb(239 233 219 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-white\/70:hover{color:rgb(255 255 255 / 0.7)}.group:hover .group-hover\:translate-x-2{--tw-translate-x:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:border-\[\#2f281f\]{--tw-border-opacity:1;border-color:rgb(47 40 31 / var(--tw-border-opacity, 1))}.group:hover .group-hover\:bg-\[\#2f281f\]{--tw-bg-opacity:1;background-color:rgb(47 40 31 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-\[\#efe9db\]{--tw-text-opacity:1;color:rgb(239 233 219 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-\[1fr_auto_auto\]{grid-template-columns:1fr auto auto}.sm\:items-center{align-items:center}.sm\:justify-self-end{justify-self:end}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pb-16{padding-bottom:4rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-\[1\.1fr_0\.9fr\]{grid-template-columns:1.1fr 0.9fr}.md\:border-b-0{border-bottom-width:0px}.md\:pb-0{padding-bottom:0px}.md\:pb-24{padding-bottom:6rem}.md\:pl-6{padding-left:1.5rem}.md\:pr-6{padding-right:1.5rem}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:flex{display:flex}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:items-center{align-items:center}.lg\:justify-end{justify-content:flex-end}.lg\:justify-between{justify-content:space-between}.lg\:self-end{align-self:flex-end}.lg\:border-b-0{border-bottom-width:0px}.lg\:border-r{border-right-width:1px}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-28{padding-top:7rem;padding-bottom:7rem}.lg\:pb-20{padding-bottom:5rem}.lg\:pt-48{padding-top:12rem}.lg\:text-7xl{font-size:4.5rem;line-height:1}}@media (min-width: 1280px){.xl\:pt-64{padding-top:16rem}}</style><link data-aura-preview-head="true" href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" data-aura-preview-head="true" href="https://fonts.gstatic.com" rel="preconnect"/><link data-aura-preview-head="true" href="assets/css2_8fa3cae60971.css" rel="stylesheet"/><style id="custom-styles">/* Basic reset and global styles - NO @tailwind directives here for Sandpack compatibility */
+:root {
+  background-color: #efe9db;
+  color: #2d261d;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #efe9db;
+}
+
+/* Custom utility for the serif font to keep JSX cleaner */
+.font-serif-custom {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for clean carousels if needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Aura home page asset updates */
+.aura-home-page section:nth-of-type(2) img[alt="Quiet architecture exterior"] {
+  content: url("b7d614f6-def5-4f84-ab37-67ee38_27ebb3da8801.jpg");
+}
+
+.aura-home-page section:nth-of-type(2) img[alt="Minimalist interior lounge"] {
+  content: url("8f0afe4e-00e6-4fe9-9e21-950a76_c51ca92f637b.jpg");
+}
+
+.aura-home-page section:nth-of-type(2) img[alt="Minimal therapy room with soft natural light"] {
+  content: url("b91a96c4-7cdf-4675-a207-da4006_646674db92f0.jpg");
+}
+
+.aura-home-page img[alt="Massage and wellness"] {
+  content: url("51bd3fc7-1291-4e60-b1aa-f24d56_570ca15a0a4e.jpg");
+}
+
+.aura-home-page img[alt="Seated woman by curtain in quiet light"] {
+  content: url("3840w_7f58d2a51d85.png");
+}
+
+.aura-home-page img[alt="Brenda C."] {
+  content: url("800w_8ee0afb1f654.png");
+}
+
+.aura-home-page img[alt="Marcus T."] {
+  content: url("800w_8bef5a5b3115.jpg");
+}
+
+.aura-home-page img[alt="Interior detail"] {
+  content: url("9e569b81-982b-4da0-810a-dd914e_9afd9a683e83.jpg");
+}
+</style><style data-scroll-fix="true">
+        /* Scroll fixes for offline viewing */
+        html, body {
+            overflow: auto !important;
+            overflow-x: hidden !important;
+            height: auto !important;
+            min-height: 100% !important;
+            scroll-behavior: auto !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Force visibility - many sites use JS animations for initial display */
+        body, .wrapper, main, #__next, #app, .page, .content {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+        }
+        
+        /* Disable loader/preloader overlays */
+        .loader, .preloader, .loading, [class*="loader"], [class*="preloader"] {
+            display: none !important;
+            opacity: 0 !important;
+        }
+        
+        /* Show elements that might be hidden for animation */
+        .word-inner, .char, .line, [data-aos], [data-scroll],
+        .hero-text span, .hero-fade, [class*="hero"] span {
+            opacity: 1 !important;
+            transform: none !important;
+            visibility: visible !important;
+        }
+        
+        /* Reset Tailwind animation utility classes */
+        .translate-y-full, .translate-x-full, .-translate-y-full, .-translate-x-full,
+        .translate-y-1\/2, .-translate-y-1\/2, .translate-y-\[100\%\], .translate-y-\[110\%\] {
+            transform: none !important;
+        }
+        
+        /* Force visibility on common hidden-for-animation patterns */
+        .opacity-0, [class*="opacity-0"] {
+            opacity: 1 !important;
+        }
+        
+        /* Reset scale transforms used for animations */
+        .scale-0, .scale-50, .scale-75 {
+            transform: none !important;
+        }
+        
+        html.lenis, html.lenis-smooth, 
+        body.lenis, body.lenis-smooth,
+        .lenis-wrapper, .lenis-content,
+        [data-lenis-prevent], [data-scroll-container] {
+            overflow: visible !important;
+            height: auto !important;
+        }
+        
+        /* Fix flex containers that might cut off content */
+        body.flex.items-center,
+        body.flex.justify-center {
+            align-items: flex-start !important;
+            min-height: 100vh;
+            height: auto !important;
+        }
+        
+        /* Ensure main content scrolls */
+        main, #__next, #__nuxt, #app, .main-content {
+            overflow: visible !important;
+            height: auto !important;
+        }
+        </style></head>
+<body>
+<div id="root"><div class="min-h-screen bg-[#efe9db] text-[#2d261d] antialiased flex flex-col" data-aura-source-column="5" data-aura-source-line="20" data-aura-source-path="src/App.jsx" data-aura-source-tag="div"><header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b bg-transparent border-white/10 py-5" data-aura-source-column="7" data-aura-source-line="38" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="header"><div class="mx-auto flex max-w-[90rem] items-center justify-between px-4 sm:px-6 lg:px-8" data-aura-source-column="9" data-aura-source-line="39" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="div"><a class="flex items-center gap-2 text-white" href="#"><div class="h-5 w-5 rounded-full border border-white/70" data-aura-source-column="13" data-aura-source-line="41" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="div"></div><span class="font-serif-custom text-xl tracking-tight" data-aura-source-column="13" data-aura-source-line="42" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="span">Serenique</span></a><nav class="hidden items-center gap-8 text-sm md:flex text-white/80" data-aura-source-column="11" data-aura-source-line="45" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="nav"><a class="transition hover:text-white" href="#">About</a><a class="transition hover:text-white" href="#">Services</a><a class="transition hover:text-white" href="#">Experience</a><a class="transition hover:text-white" href="#">Contact</a></nav><div class="hidden items-center gap-8 text-sm md:flex text-white/80" data-aura-source-column="11" data-aura-source-line="52" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="div"><span data-aura-source-column="13" data-aura-source-line="53" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="span">+6283 3044 100903</span><a class="transition hover:text-white" href="#">Talk to us ↗</a></div><button class="md:hidden rounded-full border p-2 transition border-white/20 text-white hover:bg-white/10" data-aura-source-column="11" data-aura-source-line="57" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="button"><svg class="lucide lucide-menu h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></header><div class="fixed inset-0 z-40 bg-[#2d2a21] transition-transform duration-500 ease-in-out -translate-y-full" data-aura-source-column="7" data-aura-source-line="69" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="div"><div class="flex flex-col items-center justify-center h-full gap-8 text-white text-2xl font-serif-custom" data-aura-source-column="9" data-aura-source-line="70" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="div"><a class="hover:text-white/70 transition" href="#">Home</a><a class="hover:text-white/70 transition" href="#">About</a><a class="hover:text-white/70 transition" href="#">Services</a><a class="hover:text-white/70 transition" href="#">Experience</a><a class="hover:text-white/70 transition" href="#">Contact</a><div class="mt-8 text-sm font-sans text-white/50 tracking-widest uppercase" data-aura-source-column="11" data-aura-source-line="76" data-aura-source-path="src/components/Header.jsx" data-aura-source-tag="div">+6283 3044 100903</div></div></div><main class="flex-grow aura-home-page" data-aura-source-column="7" data-aura-source-line="22" data-aura-source-path="src/App.jsx" data-aura-source-tag="main"><div class="w-full" data-aura-source-column="5" data-aura-source-line="11" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><section class="relative isolate overflow-hidden bg-[#2d2a21]" data-aura-source-column="5" data-aura-source-line="6" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="section"><div class="absolute inset-0" data-aura-source-column="7" data-aura-source-line="7" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="div"><img alt="Woman standing near window in soft morning light" class="h-full w-full object-cover opacity-70" data-aura-source-column="9" data-aura-source-line="8" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="img" src="assets/1600w_c700b4ea124b.png"/><div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/45" data-aura-source-column="9" data-aura-source-line="13" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="div"></div><div class="absolute inset-0 bg-[#3a3527]/35" data-aura-source-column="9" data-aura-source-line="14" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="div"></div></div><div class="relative z-10 mx-auto grid max-w-[90rem] grid-cols-1 gap-8 px-4 pb-12 pt-32 sm:px-6 sm:pb-16 lg:grid-cols-12 lg:px-8 lg:pb-20 lg:pt-48 xl:pt-64" data-aura-source-column="7" data-aura-source-line="17" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="div"><div class="lg:col-span-7" data-aura-source-column="9" data-aura-source-line="18" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="div"><p class="mb-8 text-xs uppercase tracking-[0.18em] text-white/60 animate-fade-in-up" data-aura-source-column="11" data-aura-source-line="19" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="p">A luxurious private space of inner peace.</p><h1 class="max-w-4xl font-serif-custom text-5xl font-normal leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl" data-aura-source-column="11" data-aura-source-line="22" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="h1">Elevating Your Mind to a State of <span class="italic" data-aura-source-column="47" data-aura-source-line="23" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="span">Calm Luxury.</span></h1></div><div class="flex items-end lg:col-span-5 lg:justify-end" data-aura-source-column="9" data-aura-source-line="27" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="div"><div class="max-w-sm border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-transform hover:-translate-y-1 duration-300" data-aura-source-column="11" data-aura-source-line="28" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="div"><p class="text-base leading-7 text-white/80" data-aura-source-column="13" data-aura-source-line="29" data-aura-source-path="src/components/sections/Hero.jsx" data-aura-source-tag="p">Serenique is not just a healing—it's a sanctuary, and the commitment to caring calm your soul.</p><a class="mt-5 inline-flex items-center gap-2 rounded-full bg-[#f2eadc] px-4 py-2 text-sm font-medium text-[#2c261e] transition hover:bg-white hover:scale-105" href="#">Discover Calm<svg class="lucide lucide-arrow-right h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section><section class="border-t border-[#d8cfbf]" data-aura-source-column="5" data-aura-source-line="24" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="section"><div class="mx-auto grid max-w-[90rem] grid-cols-1 border-x border-[#d8cfbf] lg:grid-cols-12" data-aura-source-column="7" data-aura-source-line="25" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div class="border-b border-[#d8cfbf] p-4 lg:col-span-3 lg:border-b-0 lg:border-r bg-[#efe9db]" data-aura-source-column="9" data-aura-source-line="26" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div class="flex h-full flex-col justify-between gap-6" data-aura-source-column="11" data-aura-source-line="27" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div data-aura-source-column="13" data-aura-source-line="28" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><p class="text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="15" data-aura-source-line="29" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="p">Through the luxury syntax of mind</p></div><div class="flex items-center justify-between text-[#8d8375]" data-aura-source-column="13" data-aura-source-line="31" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><button class="rounded-full border border-[#cfc5b4] p-2 hover:bg-[#cfc5b4]/20 transition" data-aura-source-column="15" data-aura-source-line="32" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="button"><svg class="lucide lucide-arrow-left h-3.5 w-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><button class="rounded-full border border-[#cfc5b4] p-2 hover:bg-[#cfc5b4]/20 transition" data-aura-source-column="15" data-aura-source-line="35" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="button"><svg class="lucide lucide-arrow-right h-3.5 w-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div><div class="overflow-hidden relative aspect-[4/5] w-full" data-aura-source-column="13" data-aura-source-line="39" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><img alt="Quiet architecture exterior" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 opacity-100" data-aura-source-column="17" data-aura-source-line="41" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="img" src="assets/photo-1505693416388-ac5ce068fe_5993971e3b2b.avif"/><img alt="Minimalist interior lounge" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 opacity-0" data-aura-source-column="17" data-aura-source-line="41" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="img" src="assets/photo-1600585154340-be6161a56a_bbb3f891ac06.avif"/></div><div class="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="13" data-aura-source-line="49" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><span class="truncate pr-2" data-aura-source-column="15" data-aura-source-line="50" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="span">Serenique Headquarters</span><span class="shrink-0" data-aura-source-column="15" data-aura-source-line="51" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="span">01/02</span></div></div></div><div class="border-b border-[#d8cfbf] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r bg-[#efe9db]" data-aura-source-column="9" data-aura-source-line="56" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><p class="font-serif-custom text-4xl leading-[1.05] tracking-tight text-[#2f281f] sm:text-5xl" data-aura-source-column="11" data-aura-source-line="57" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="p">At <span class="italic" data-aura-source-column="16" data-aura-source-line="58" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="span">Serenique</span>, we see mental wellness as the finest form of self-care. Every element of our approach from the design of our spaces to the expertise of our practitioners.</p><div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[1.1fr_0.9fr]" data-aura-source-column="11" data-aura-source-line="61" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><img alt="Minimal therapy room with soft natural light" class="aspect-[4/5] w-full object-cover" data-aura-source-column="13" data-aura-source-line="62" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="img" src="assets/photo-1515377905703-c4788e51af_9116350b9eb1.avif"/><div class="flex flex-col justify-between gap-6" data-aura-source-column="13" data-aura-source-line="67" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><p class="text-base leading-7 text-[#5a5146]" data-aura-source-column="15" data-aura-source-line="68" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="p">We work with individuals who embrace the poetic side of visual storytelling; those who value care over noise, and believe that meaning often lives in the quietest corners of an image.</p><div data-aura-source-column="15" data-aura-source-line="71" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div class="mb-6 text-3xl leading-none text-[#2f281f]" data-aura-source-column="17" data-aura-source-line="72" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div">...</div><div class="grid grid-cols-2 gap-6" data-aura-source-column="17" data-aura-source-line="73" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div data-aura-source-column="19" data-aura-source-line="74" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div class="font-serif-custom text-5xl leading-none tracking-tight text-[#2f281f]" data-aura-source-column="21" data-aura-source-line="75" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div">94%</div><div class="mt-2 text-xs text-[#7a7063]" data-aura-source-column="21" data-aura-source-line="76" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div">Feel more Relax</div></div><div data-aura-source-column="19" data-aura-source-line="78" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div class="font-serif-custom text-5xl leading-none tracking-tight text-[#2f281f]" data-aura-source-column="21" data-aura-source-line="79" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div">97%</div><div class="mt-2 text-xs text-[#7a7063]" data-aura-source-column="21" data-aura-source-line="80" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div">Feel more Balanced</div></div></div></div></div></div></div><div class="p-6 lg:col-span-4 bg-[#efe9db]" data-aura-source-column="9" data-aura-source-line="88" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div class="flex h-full flex-col justify-end" data-aura-source-column="11" data-aura-source-line="89" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div"><div class="mb-8 text-3xl leading-none text-[#2f281f]" data-aura-source-column="13" data-aura-source-line="90" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="div">...</div><p class="text-base leading-7 text-[#5a5146]" data-aura-source-column="13" data-aura-source-line="91" data-aura-source-path="src/components/sections/Editorial.jsx" data-aura-source-tag="p">At Serenique, every service is more than a session—it's a carefully crafted ritual designed to restore harmony between body, mind, and soul.</p></div></div></div></section><section class="border-t border-[#d8cfbf]" data-aura-source-column="5" data-aura-source-line="37" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="section"><div class="mx-auto grid max-w-[90rem] grid-cols-1 border-x border-[#d8cfbf] lg:grid-cols-12" data-aura-source-column="7" data-aura-source-line="38" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><div class="border-b border-[#d8cfbf] p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r" data-aura-source-column="9" data-aura-source-line="39" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><div class="sticky top-32" data-aura-source-column="11" data-aura-source-line="40" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><p class="mb-5 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="13" data-aura-source-line="41" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="p">Every journey begins with one mindful step.</p><h2 class="font-serif-custom text-5xl leading-[0.98] tracking-tight text-[#2f281f] sm:text-6xl" data-aura-source-column="13" data-aura-source-line="42" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="h2">The Art of Inner Refinement.</h2></div></div><div class="lg:col-span-8" data-aura-source-column="9" data-aura-source-line="48" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><div class="divide-y divide-[#d8cfbf]" data-aura-source-column="11" data-aura-source-line="49" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><div data-aura-source-column="15" data-aura-source-line="51" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><a class="group grid cursor-pointer grid-cols-1 gap-4 p-6 transition-colors duration-300 hover:bg-[#e8e1d2] sm:grid-cols-[1fr_auto_auto] sm:items-center" href="#"><div data-aura-source-column="19" data-aura-source-line="56" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><p class="mb-2 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="21" data-aura-source-line="57" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="p">01 Calm Awakening</p><h3 class="font-serif-custom text-3xl tracking-tight text-[#2f281f] transition-transform duration-300 group-hover:translate-x-2" data-aura-source-column="21" data-aura-source-line="58" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="h3">Guided Meditation</h3></div><div class="flex flex-wrap gap-2 text-xs text-[#6c6257]" data-aura-source-column="19" data-aura-source-line="60" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Inner</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Serenity</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Stillness</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Thought</span></div><span class="justify-self-start rounded-full border border-[#cfc5b4] p-2 text-[#7a7063] transition-all duration-300 group-hover:border-[#2f281f] group-hover:bg-[#2f281f] group-hover:text-[#efe9db] sm:justify-self-end" data-aura-source-column="19" data-aura-source-line="65" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span"><svg class="lucide lucide-arrow-right h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></div><div data-aura-source-column="15" data-aura-source-line="51" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><a class="group grid cursor-pointer grid-cols-1 gap-4 p-6 transition-colors duration-300 hover:bg-[#e8e1d2] sm:grid-cols-[1fr_auto_auto] sm:items-center" href="#"><div data-aura-source-column="19" data-aura-source-line="56" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><p class="mb-2 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="21" data-aura-source-line="57" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="p">02 Sacred Space</p><h3 class="font-serif-custom text-3xl tracking-tight text-[#2f281f] transition-transform duration-300 group-hover:translate-x-2" data-aura-source-column="21" data-aura-source-line="58" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="h3">Private Mind Therapy</h3></div><div class="flex flex-wrap gap-2 text-xs text-[#6c6257]" data-aura-source-column="19" data-aura-source-line="60" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Ground</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Renew</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Reality</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Relaxation</span></div><span class="justify-self-start rounded-full border border-[#cfc5b4] p-2 text-[#7a7063] transition-all duration-300 group-hover:border-[#2f281f] group-hover:bg-[#2f281f] group-hover:text-[#efe9db] sm:justify-self-end" data-aura-source-column="19" data-aura-source-line="65" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span"><svg class="lucide lucide-arrow-right h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a><div class="grid gap-4 bg-[#efe9db] p-4 sm:p-6" data-aura-source-column="19" data-aura-source-line="71" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><div class="grid grid-cols-1 gap-3 md:grid-cols-3" data-aura-source-column="21" data-aura-source-line="72" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><div class="overflow-hidden" data-aura-source-column="23" data-aura-source-line="73" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><img alt="Massage and wellness" class="aspect-[1.4/1] w-full object-cover transition-transform duration-700 hover:scale-105" data-aura-source-column="25" data-aura-source-line="74" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="img" src="assets/a8999d3b-1466-4c05-8d4f-bcb973_8664bdbc3740.jpg"/></div><div class="overflow-hidden" data-aura-source-column="23" data-aura-source-line="80" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><img alt="Tea and flowers in soft light" class="aspect-[1.4/1] w-full object-cover transition-transform duration-700 hover:scale-105" data-aura-source-column="25" data-aura-source-line="81" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="img" src="assets/1d46ed00-b413-4ab7-8baa-c6cbfa_750a2077917c.webp"/></div><div class="overflow-hidden" data-aura-source-column="23" data-aura-source-line="87" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><img alt="Woman resting" class="aspect-[1.4/1] w-full object-cover transition-transform duration-700 hover:scale-105" data-aura-source-column="25" data-aura-source-line="88" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="img" src="assets/800w_29cb7ae44040.png"/></div></div></div></div><div data-aura-source-column="15" data-aura-source-line="51" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><a class="group grid cursor-pointer grid-cols-1 gap-4 p-6 transition-colors duration-300 hover:bg-[#e8e1d2] sm:grid-cols-[1fr_auto_auto] sm:items-center" href="#"><div data-aura-source-column="19" data-aura-source-line="56" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><p class="mb-2 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="21" data-aura-source-line="57" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="p">03 Serenity</p><h3 class="font-serif-custom text-3xl tracking-tight text-[#2f281f] transition-transform duration-300 group-hover:translate-x-2" data-aura-source-column="21" data-aura-source-line="58" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="h3">Mindful Retreats</h3></div><div class="flex flex-wrap gap-2 text-xs text-[#6c6257]" data-aura-source-column="19" data-aura-source-line="60" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Focus</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Longevity</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Insight</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Awareness</span></div><span class="justify-self-start rounded-full border border-[#cfc5b4] p-2 text-[#7a7063] transition-all duration-300 group-hover:border-[#2f281f] group-hover:bg-[#2f281f] group-hover:text-[#efe9db] sm:justify-self-end" data-aura-source-column="19" data-aura-source-line="65" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span"><svg class="lucide lucide-arrow-right h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></div><div data-aura-source-column="15" data-aura-source-line="51" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><a class="group grid cursor-pointer grid-cols-1 gap-4 p-6 transition-colors duration-300 hover:bg-[#e8e1d2] sm:grid-cols-[1fr_auto_auto] sm:items-center" href="#"><div data-aura-source-column="19" data-aura-source-line="56" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><p class="mb-2 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="21" data-aura-source-line="57" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="p">04 Soul Harmony</p><h3 class="font-serif-custom text-3xl tracking-tight text-[#2f281f] transition-transform duration-300 group-hover:translate-x-2" data-aura-source-column="21" data-aura-source-line="58" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="h3">Holistic Wellness Program</h3></div><div class="flex flex-wrap gap-2 text-xs text-[#6c6257]" data-aura-source-column="19" data-aura-source-line="60" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="div"><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Alignement</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Wellness</span><span class="rounded-full border border-[#d8cfbf] bg-[#efe9db] px-3 py-1" data-aura-source-column="23" data-aura-source-line="62" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span">Balance</span></div><span class="justify-self-start rounded-full border border-[#cfc5b4] p-2 text-[#7a7063] transition-all duration-300 group-hover:border-[#2f281f] group-hover:bg-[#2f281f] group-hover:text-[#efe9db] sm:justify-self-end" data-aura-source-column="19" data-aura-source-line="65" data-aura-source-path="src/components/sections/Services.jsx" data-aura-source-tag="span"><svg class="lucide lucide-arrow-right h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></div></div></div></div></section><section class="relative isolate overflow-hidden border-y border-[#d8cfbf] bg-[#312c22]" data-aura-source-column="5" data-aura-source-line="5" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="section"><div class="absolute inset-0" data-aura-source-column="7" data-aura-source-line="6" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><img alt="Seated woman by curtain in quiet light" class="h-full w-full object-cover opacity-70" data-aura-source-column="9" data-aura-source-line="7" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="img" src="assets/photo-1494790108377-be9c29b293_9170ea172f45.avif"/><div class="absolute inset-0 bg-[#2f2a21]/40" data-aura-source-column="9" data-aura-source-line="12" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"></div></div><div class="relative z-10 mx-auto max-w-[90rem] px-4 py-20 sm:px-6 lg:px-8 lg:py-28" data-aura-source-column="7" data-aura-source-line="14" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><div class="grid grid-cols-1 gap-10 lg:grid-cols-12" data-aura-source-column="9" data-aura-source-line="15" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><div class="lg:col-span-6 lg:self-end" data-aura-source-column="11" data-aura-source-line="16" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><h2 class="max-w-xl font-serif-custom text-5xl leading-[0.98] tracking-tight text-white sm:text-6xl" data-aura-source-column="13" data-aura-source-line="17" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="h2">Crafted to Elevate both <span class="italic" data-aura-source-column="39" data-aura-source-line="18" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="span">Body</span> and <span class="italic" data-aura-source-column="80" data-aura-source-line="18" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="span">Mind.</span></h2><p class="mt-5 max-w-md text-base leading-7 text-white/75" data-aura-source-column="13" data-aura-source-line="20" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="p">Every treatment at our sanctuary is built for deep renewal. A transformation in calm, leaving your being feeling impressions of calm, balance, and elevated vitality.</p></div><div class="lg:col-span-6 lg:flex lg:items-start lg:justify-end" data-aura-source-column="11" data-aura-source-line="25" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><div class="space-y-4 w-full sm:w-auto" data-aura-source-column="13" data-aura-source-line="26" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><div class="ml-auto w-fit rounded-full border border-white/20 bg-white/10 px-4 py-3 text-white backdrop-blur-sm shadow-xl hover:bg-white/20 transition-colors cursor-default" data-aura-source-column="15" data-aura-source-line="27" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><div class="flex items-start gap-3" data-aura-source-column="17" data-aura-source-line="28" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><div class="mt-0.5 rounded-full bg-white/15 p-1.5" data-aura-source-column="19" data-aura-source-line="29" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><svg class="lucide lucide-sparkles h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></div><div data-aura-source-column="19" data-aura-source-line="32" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><div class="font-serif-custom text-2xl tracking-tight" data-aura-source-column="21" data-aura-source-line="33" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div">Mental Clarity</div><div class="mt-1 max-w-xs text-sm text-white/75" data-aura-source-column="21" data-aura-source-line="34" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div">Free your thoughts from noise and embrace focus like never before.</div></div></div></div><div class="flex justify-end gap-10 pr-10 text-white/50" data-aura-source-column="15" data-aura-source-line="39" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="div"><span class="rounded-full border border-white/20 p-2 hover:bg-white/20 transition-colors cursor-pointer" data-aura-source-column="17" data-aura-source-line="40" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="span"></span><span class="rounded-full border border-white/20 p-2 bg-white/20" data-aura-source-column="17" data-aura-source-line="41" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="span"></span><span class="rounded-full border border-white/20 p-2 hover:bg-white/20 transition-colors cursor-pointer" data-aura-source-column="17" data-aura-source-line="42" data-aura-source-path="src/components/sections/Feature.jsx" data-aura-source-tag="span"></span></div></div></div></div></div></section><section data-aura-source-column="5" data-aura-source-line="28" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="section"><div class="mx-auto grid max-w-[90rem] grid-cols-1 border-x border-[#d8cfbf] lg:grid-cols-12" data-aura-source-column="7" data-aura-source-line="29" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><div class="border-b border-[#d8cfbf] p-4 lg:col-span-3 lg:border-b-0 lg:border-r" data-aura-source-column="9" data-aura-source-line="30" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><div class="flex h-full flex-col justify-between gap-6" data-aura-source-column="11" data-aura-source-line="31" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><div data-aura-source-column="13" data-aura-source-line="32" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><p class="text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="15" data-aura-source-line="33" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="p">Where every story finds its safe space.</p></div><div class="flex items-center justify-between text-[#8d8375]" data-aura-source-column="13" data-aura-source-line="35" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><button class="rounded-full border border-[#cfc5b4] p-2 hover:bg-[#cfc5b4]/20 transition" data-aura-source-column="15" data-aura-source-line="36" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="button"><svg class="lucide lucide-arrow-left h-3.5 w-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><button class="rounded-full border border-[#cfc5b4] p-2 hover:bg-[#cfc5b4]/20 transition" data-aura-source-column="15" data-aura-source-line="39" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="button"><svg class="lucide lucide-arrow-right h-3.5 w-3.5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div><div class="relative aspect-[4/5] w-full overflow-hidden" data-aura-source-column="13" data-aura-source-line="43" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><img alt="Brenda C." class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 opacity-100" data-aura-source-column="17" data-aura-source-line="45" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="img" src="assets/photo-1534528741775-53994a69da_189477f14d5b.avif"/><img alt="Marcus T." class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 opacity-0" data-aura-source-column="17" data-aura-source-line="45" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="img" src="assets/photo-1507003211169-0a1dd7228f_1091c1d39bc8.avif"/></div><div class="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="13" data-aura-source-line="53" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><span data-aura-source-column="15" data-aura-source-line="54" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="span">Happy Customer</span><span data-aura-source-column="15" data-aura-source-line="55" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="span">01/02</span></div></div></div><div class="border-b border-[#d8cfbf] p-6 sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r flex flex-col justify-center relative overflow-hidden" data-aura-source-column="9" data-aura-source-line="60" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><div class="mb-3 text-5xl leading-none text-[#2f281f] opacity-20 absolute top-8 left-8" data-aura-source-column="11" data-aura-source-line="61" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div">“</div><div class="relative z-10 min-h-[200px] flex flex-col justify-center" data-aura-source-column="11" data-aura-source-line="62" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><blockquote class="max-w-4xl font-serif-custom text-4xl leading-[1.1] tracking-tight text-[#2f281f] sm:text-5xl animate-[fadeIn_0.5s_ease-out]" data-aura-source-column="13" data-aura-source-line="63" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="blockquote">Step into Serenique felt like entering another world. Every detail is crafted with such care &amp; calm – I've never experienced such profound calm and relaxation.</blockquote><p class="mt-8 text-xl text-[#4d453c] font-medium" data-aura-source-column="13" data-aura-source-line="69" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="p">— Brenda C.</p></div></div><div class="p-6 lg:col-span-2" data-aura-source-column="9" data-aura-source-line="73" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><div class="flex h-full flex-col justify-between gap-8" data-aura-source-column="11" data-aura-source-line="74" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><div class="ml-auto w-28 overflow-hidden rounded-sm" data-aura-source-column="13" data-aura-source-line="75" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><img alt="Interior detail" class="aspect-square w-full object-cover hover:scale-110 transition-transform duration-700" data-aura-source-column="15" data-aura-source-line="76" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="img" src="assets/photo-1540555700478-4be289fbec_7c84c7bb9588.avif"/></div><div class="space-y-4 text-sm text-[#6f6558]" data-aura-source-column="13" data-aura-source-line="82" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><div class="flex items-center justify-between gap-3 border-b border-[#cfc5b4]/30 pb-2" data-aura-source-column="15" data-aura-source-line="83" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><span data-aura-source-column="17" data-aura-source-line="84" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="span">Professional</span><span class="font-semibold text-[#2f281f]" data-aura-source-column="17" data-aura-source-line="85" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="span">4.9</span></div><div class="flex items-center justify-between gap-3" data-aura-source-column="15" data-aura-source-line="87" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="div"><span data-aura-source-column="17" data-aura-source-line="88" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="span">Relaxed</span><span class="font-semibold text-[#2f281f]" data-aura-source-column="17" data-aura-source-line="89" data-aura-source-path="src/components/sections/Testimonial.jsx" data-aura-source-tag="span">5.0</span></div></div></div></div></div></section><section class="border-t border-[#d8cfbf]" data-aura-source-column="5" data-aura-source-line="37" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="section"><div class="mx-auto grid max-w-[90rem] grid-cols-1 border-x border-[#d8cfbf] lg:grid-cols-12" data-aura-source-column="7" data-aura-source-line="38" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="border-b border-[#d8cfbf] p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r" data-aura-source-column="9" data-aura-source-line="39" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="sticky top-32" data-aura-source-column="11" data-aura-source-line="40" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><p class="mb-5 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="13" data-aura-source-line="41" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">Guidance refined for those seeking calm.</p><h2 class="font-serif-custom text-5xl leading-[0.98] tracking-tight text-[#2f281f] sm:text-6xl" data-aura-source-column="13" data-aura-source-line="42" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="h2">Eternal Questions &amp; Answer</h2><div class="mt-12" data-aura-source-column="13" data-aura-source-line="45" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="mb-4 text-3xl leading-none text-[#2f281f]" data-aura-source-column="15" data-aura-source-line="46" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div">...</div><p class="max-w-sm text-base leading-7 text-[#5a5146]" data-aura-source-column="15" data-aura-source-line="47" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">Our FAQs crafted to answer your most important questions, offering peace of mind before you begin your wellness journey.</p></div></div></div><div class="lg:col-span-8" data-aura-source-column="9" data-aura-source-line="54" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="divide-y divide-[#d8cfbf]" data-aura-source-column="11" data-aura-source-line="55" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="p-6 sm:p-8 transition-colors hover:bg-[#e8e1d2]/50" data-aura-source-column="15" data-aura-source-line="57" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex items-start justify-between gap-4 cursor-pointer" data-aura-source-column="17" data-aura-source-line="58" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex-1" data-aura-source-column="19" data-aura-source-line="62" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><h3 class="font-serif-custom text-3xl tracking-tight transition-colors duration-300 text-[#2f281f]" data-aura-source-column="21" data-aura-source-line="63" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="h3">What makes Serenique different from others?</h3><div class="grid transition-all duration-300 ease-in-out grid-rows-[1fr] opacity-100 mt-6" data-aura-source-column="21" data-aura-source-line="67" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="overflow-hidden" data-aura-source-column="23" data-aura-source-line="72" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><p class="max-w-2xl text-base leading-7 text-[#5a5146] mb-4" data-aura-source-column="25" data-aura-source-line="73" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">Our approach integrates ancient mindfulness practices with modern psychological insights. We don't just offer temporary relief, but equip you with tools for sustained inner peace in a meticulously designed sanctuary.</p><div class="mt-6 border-t border-[#cfc5b4]/50 pt-6" data-aura-source-column="27" data-aura-source-line="77" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><p class="text-xl text-[#2f281f] font-serif-custom" data-aura-source-column="29" data-aura-source-line="78" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">How long is a typical session?</p><p class="mt-3 max-w-2xl text-base leading-7 text-[#5a5146]" data-aura-source-column="29" data-aura-source-line="79" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">Sessions usually last 60 to 90 minutes, balancing depth and accessibility. This rhythm ensures you can fully immerse in the experience without feeling rushed.</p></div></div></div></div><button class="shrink-0 rounded-full border border-[#cfc5b4] p-2 transition-colors duration-300 bg-[#2f281f] text-[#efe9db] border-[#2f281f]" data-aura-source-column="19" data-aura-source-line="87" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="button"><svg class="lucide lucide-minus h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg></button></div></div><div class="p-6 sm:p-8 transition-colors hover:bg-[#e8e1d2]/50" data-aura-source-column="15" data-aura-source-line="57" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex items-start justify-between gap-4 cursor-pointer" data-aura-source-column="17" data-aura-source-line="58" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex-1" data-aura-source-column="19" data-aura-source-line="62" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><h3 class="font-serif-custom text-3xl tracking-tight transition-colors duration-300 text-[#4d453c]" data-aura-source-column="21" data-aura-source-line="63" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="h3">Do I need prior experience with meditation?</h3><div class="grid transition-all duration-300 ease-in-out grid-rows-[0fr] opacity-0 mt-0" data-aura-source-column="21" data-aura-source-line="67" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="overflow-hidden" data-aura-source-column="23" data-aura-source-line="72" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><p class="max-w-2xl text-base leading-7 text-[#5a5146] mb-4" data-aura-source-column="25" data-aura-source-line="73" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">Not at all. Our practitioners are skilled at guiding beginners and deepening the practice of experienced individuals alike. Every session is tailored to your current state and comfort level.</p></div></div></div><button class="shrink-0 rounded-full border border-[#cfc5b4] p-2 transition-colors duration-300 text-[#7a7063] bg-transparent" data-aura-source-column="19" data-aura-source-line="87" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="button"><svg class="lucide lucide-plus h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div></div><div class="p-6 sm:p-8 transition-colors hover:bg-[#e8e1d2]/50" data-aura-source-column="15" data-aura-source-line="57" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex items-start justify-between gap-4 cursor-pointer" data-aura-source-column="17" data-aura-source-line="58" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex-1" data-aura-source-column="19" data-aura-source-line="62" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><h3 class="font-serif-custom text-3xl tracking-tight transition-colors duration-300 text-[#4d453c]" data-aura-source-column="21" data-aura-source-line="63" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="h3">Can I book private experiences?</h3><div class="grid transition-all duration-300 ease-in-out grid-rows-[0fr] opacity-0 mt-0" data-aura-source-column="21" data-aura-source-line="67" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="overflow-hidden" data-aura-source-column="23" data-aura-source-line="72" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><p class="max-w-2xl text-base leading-7 text-[#5a5146] mb-4" data-aura-source-column="25" data-aura-source-line="73" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">Yes, we offer exclusive private bookings for individuals, couples, or small groups seeking a more personalized and intimate healing journey.</p></div></div></div><button class="shrink-0 rounded-full border border-[#cfc5b4] p-2 transition-colors duration-300 text-[#7a7063] bg-transparent" data-aura-source-column="19" data-aura-source-line="87" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="button"><svg class="lucide lucide-plus h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div></div><div class="p-6 sm:p-8 transition-colors hover:bg-[#e8e1d2]/50" data-aura-source-column="15" data-aura-source-line="57" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex items-start justify-between gap-4 cursor-pointer" data-aura-source-column="17" data-aura-source-line="58" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="flex-1" data-aura-source-column="19" data-aura-source-line="62" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><h3 class="font-serif-custom text-3xl tracking-tight transition-colors duration-300 text-[#4d453c]" data-aura-source-column="21" data-aura-source-line="63" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="h3">Where is Serenique located?</h3><div class="grid transition-all duration-300 ease-in-out grid-rows-[0fr] opacity-0 mt-0" data-aura-source-column="21" data-aura-source-line="67" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><div class="overflow-hidden" data-aura-source-column="23" data-aura-source-line="72" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="div"><p class="max-w-2xl text-base leading-7 text-[#5a5146] mb-4" data-aura-source-column="25" data-aura-source-line="73" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="p">We are nestled in the quiet district of Manchester at 4520 Washington Ave, designed to be easily accessible yet completely removed from the city's noise.</p></div></div></div><button class="shrink-0 rounded-full border border-[#cfc5b4] p-2 transition-colors duration-300 text-[#7a7063] bg-transparent" data-aura-source-column="19" data-aura-source-line="87" data-aura-source-path="src/components/sections/FAQ.jsx" data-aura-source-tag="button"><svg class="lucide lucide-plus h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div></div></div></div></div></section><section class="w-full pb-20 md:pb-24" data-aura-source-column="7" data-aura-source-line="19" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="section"><div class="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8" data-aura-source-column="9" data-aura-source-line="20" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><div class="grid grid-cols-1 gap-6 border-t border-[#d8cfbf] pt-10 md:grid-cols-2" data-aura-source-column="11" data-aura-source-line="21" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><div class="border-b border-[#d8cfbf] pb-6 md:border-b-0 md:pb-0 md:pr-6" data-aura-source-column="13" data-aura-source-line="22" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><p class="mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="15" data-aura-source-line="23" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p">FAQ</p><h3 class="font-serif-custom text-2xl text-[#2f281f] mb-3" data-aura-source-column="15" data-aura-source-line="24" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="h3">Do I need prior experience before booking a session?</h3><p class="text-[#5a5146] leading-7" data-aura-source-column="15" data-aura-source-line="25" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p">No prior experience is needed. Our sessions are designed to welcome both beginners and returning guests with gentle guidance throughout.</p></div><div class="pb-2 md:pl-6" data-aura-source-column="13" data-aura-source-line="30" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><p class="mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="15" data-aura-source-line="31" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p">FAQ</p><h3 class="font-serif-custom text-2xl text-[#2f281f] mb-3" data-aura-source-column="15" data-aura-source-line="32" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="h3">What should I wear for my visit?</h3><p class="text-[#5a5146] leading-7" data-aura-source-column="15" data-aura-source-line="33" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p">We recommend comfortable clothing that allows you to relax fully. The atmosphere is calm and informal, so ease and comfort are always the priority.</p></div></div></div></section><section class="w-full pb-20 md:pb-24" data-aura-source-column="7" data-aura-source-line="41" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="section"><div class="mx-auto max-w-[90rem] px-4 sm:px-6 lg:px-8" data-aura-source-column="9" data-aura-source-line="42" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><div class="grid grid-cols-1 gap-12 border-t border-[#d8cfbf] pt-12 lg:grid-cols-2" data-aura-source-column="11" data-aura-source-line="43" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><div data-aura-source-column="13" data-aura-source-line="44" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><p class="mb-4 text-xs uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="15" data-aura-source-line="45" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p">Contact</p><h2 class="font-serif-custom text-4xl leading-[1.05] tracking-tight text-[#2f281f] sm:text-5xl mb-6" data-aura-source-column="15" data-aura-source-line="48" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="h2">Reach out for reservations, inquiries, or simply to say hello.</h2><div class="space-y-6 text-lg text-[#5a5146]" data-aura-source-column="15" data-aura-source-line="51" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><p data-aura-source-column="17" data-aura-source-line="52" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p"><strong class="text-[#2f281f] font-medium text-sm uppercase tracking-[0.18em] block mb-2" data-aura-source-column="19" data-aura-source-line="53" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="strong">Location</strong>4520 Washington Ave.<br data-aura-source-column="39" data-aura-source-line="54" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="br"/>Manchester, 39495</p><p data-aura-source-column="17" data-aura-source-line="56" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p"><strong class="text-[#2f281f] font-medium text-sm uppercase tracking-[0.18em] block mb-2" data-aura-source-column="19" data-aura-source-line="57" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="strong">Call us</strong>+62 815 7565 8150</p><p data-aura-source-column="17" data-aura-source-line="60" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p"><strong class="text-[#2f281f] font-medium text-sm uppercase tracking-[0.18em] block mb-2" data-aura-source-column="19" data-aura-source-line="61" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="strong">Email</strong>meng@designcode.io</p></div></div><div class="bg-[#e8e1d2] p-8 sm:p-12" data-aura-source-column="13" data-aura-source-line="67" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><p class="mb-4 text-xs uppercase tracking-[0.18em] text-[#7a7063]" data-aura-source-column="15" data-aura-source-line="68" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="p">Get in Touch</p><h3 class="font-serif-custom text-3xl leading-tight text-[#2f281f] mb-6" data-aura-source-column="15" data-aura-source-line="71" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="h3">Continue the conversation with our team.</h3><div class="flex flex-wrap gap-4" data-aura-source-column="15" data-aura-source-line="74" data-aura-source-path="src/pages/Home.jsx" data-aura-source-tag="div"><a class="inline-flex items-center rounded-full border border-[#2f281f] bg-[#2f281f] px-6 py-3 text-sm font-medium text-[#efe9db] transition hover:bg-transparent hover:text-[#2f281f]" href="#">Contact Us</a><a class="inline-flex items-center rounded-full border border-[#cfc5b4] px-6 py-3 text-sm font-medium text-[#2f281f] transition hover:bg-[#2f281f] hover:text-[#efe9db] hover:border-[#2f281f]" href="#">View Services</a></div></div></div></div></section></div></main><section class="border-y border-[#3a352a] bg-[#272319] text-[#efe9db]" data-aura-source-column="5" data-aura-source-line="6" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="section"><div class="mx-auto grid max-w-[90rem] grid-cols-1 border-x border-white/10 lg:grid-cols-12" data-aura-source-column="7" data-aura-source-line="7" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><div class="border-b border-white/10 p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r" data-aura-source-column="9" data-aura-source-line="8" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><p class="mb-5 text-[0.65rem] uppercase tracking-[0.18em] text-white/45" data-aura-source-column="11" data-aura-source-line="9" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">Reserved your moment of calm today.</p><h2 class="max-w-md font-serif-custom text-5xl leading-[0.98] tracking-tight text-white sm:text-6xl" data-aura-source-column="11" data-aura-source-line="10" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="h2">Begin Your Journey Into <span class="italic" data-aura-source-column="37" data-aura-source-line="11" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="span">Inner Serenity.</span></h2><div class="mt-8 flex gap-3" data-aura-source-column="11" data-aura-source-line="14" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><a class="rounded-full border border-white/15 p-2.5 text-white/75 transition hover:bg-white/10 hover:text-white" data-aura-source-column="13" data-aura-source-line="15" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="a" href="https://instagram.com/mengto" rel="noreferrer" target="_blank"><svg class="lucide lucide-instagram h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a class="rounded-full border border-white/15 p-2.5 text-white/75 transition hover:bg-white/10 hover:text-white" data-aura-source-column="13" data-aura-source-line="23" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="a" href="#"><svg class="lucide lucide-youtube h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a><a class="rounded-full border border-white/15 p-2.5 text-white/75 transition hover:bg-white/10 hover:text-white" data-aura-source-column="13" data-aura-source-line="26" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="a" href="#"><svg class="lucide lucide-facebook h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a class="rounded-full border border-white/15 p-2.5 text-white/75 transition hover:bg-white/10 hover:text-white" data-aura-source-column="13" data-aura-source-line="29" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="a" href="https://x.com/mengto" rel="noreferrer" target="_blank"><svg class="lucide lucide-twitter h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a></div></div><div class="grid grid-cols-1 gap-8 p-6 sm:grid-cols-2 sm:p-8 lg:col-span-7 lg:grid-cols-3" data-aura-source-column="9" data-aura-source-line="40" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><div data-aura-source-column="11" data-aura-source-line="41" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><p class="mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-white/45" data-aura-source-column="13" data-aura-source-line="42" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">Location</p><p class="text-xl leading-8 text-white/90" data-aura-source-column="13" data-aura-source-line="43" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">4520 Washington Ave.<br data-aura-source-column="80" data-aura-source-line="43" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="br"/>Manchester, 39495</p></div><div data-aura-source-column="11" data-aura-source-line="45" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><p class="mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-white/45" data-aura-source-column="13" data-aura-source-line="46" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">Call us</p><p class="text-xl leading-8 text-white/90" data-aura-source-column="13" data-aura-source-line="47" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">+62 815 7565 8150</p></div><div data-aura-source-column="11" data-aura-source-line="49" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><p class="mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-white/45" data-aura-source-column="13" data-aura-source-line="50" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">Open time</p><p class="text-xl leading-8 text-white/90" data-aura-source-column="13" data-aura-source-line="51" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">09.00 am — 17.00 pm</p></div><div data-aura-source-column="11" data-aura-source-line="53" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><p class="mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-white/45" data-aura-source-column="13" data-aura-source-line="54" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">Open day</p><p class="text-xl leading-8 text-white/90" data-aura-source-column="13" data-aura-source-line="55" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="p">Monday - Friday</p></div></div></div><footer class="mx-auto flex max-w-[90rem] flex-col gap-4 border-x border-white/10 px-4 py-5 text-sm text-white/60 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8" data-aura-source-column="7" data-aura-source-line="60" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="footer"><div class="flex items-center gap-2" data-aura-source-column="9" data-aura-source-line="61" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"><div class="h-5 w-5 rounded-full border border-white/50" data-aura-source-column="11" data-aura-source-line="62" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="div"></div><span class="font-serif-custom text-2xl tracking-tight text-white/90" data-aura-source-column="11" data-aura-source-line="63" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="span">Serenique</span></div><nav class="flex flex-wrap items-center gap-5" data-aura-source-column="9" data-aura-source-line="66" data-aura-source-path="src/components/Footer.jsx" data-aura-source-tag="nav"><a class="text-white/90" href="#">⌂ Home</a><a class="hover:text-white transition" href="#">About</a><a class="hover:text-white transition" href="#">Services</a><a class="hover:text-white transition" href="#">Experience</a><a class="hover:text-white transition" href="#">Contact</a></nav></footer></section></div></div>
+<script>
+      // Use DEBUG flag from module script
+      const DEBUG = window.__PREVIEW_DEBUG || false;
+      window.__externalESMModules =
+        window.__externalESMModules || Object.create(null);
+      const PREVIEW_REFRESH_PATH_STORAGE_KEY = "__aura_preview_refresh_path__";
+      const PREVIEW_SANDBOX_FALLBACK_URL = "/preview-sandbox-v2.html";
+      let pendingRefreshPath = null;
+      window.__AURA_PREVIEW_ROUTE_PATH =
+        window.__AURA_PREVIEW_ROUTE_PATH || "/";
+      window.__AURA_PREVIEW_PRECOMPILED =
+        window.__AURA_PREVIEW_PRECOMPILED === true;
+
+      if (DEBUG)
+        console.log("🎬 Preview sandbox v2 loaded (client-side bundler)");
+
+      // Module system
+      const __modules = {};
+      const __cache = {};
+      window.__auraPreviewModules = __modules;
+      const getExternalModuleDefault = (loadedModule) => {
+        if (!loadedModule) {
+          return loadedModule;
+        }
+
+        if (
+          (typeof loadedModule === "object" ||
+            typeof loadedModule === "function") &&
+          Object.prototype.hasOwnProperty.call(loadedModule, "default")
+        ) {
+          return loadedModule.default;
+        }
+
+        if (
+          loadedModule?.gsap &&
+          typeof loadedModule.gsap.context === "function"
+        ) {
+          return loadedModule.gsap;
+        }
+
+        return loadedModule;
+      };
+      const normalizeExternalModule = (loadedModule) => ({
+        ...(loadedModule || {}),
+        default: getExternalModuleDefault(loadedModule),
+        __esModule: true,
+      });
+      const createGsapModule = () =>
+        normalizeExternalModule({
+          ...(window.gsap || {}),
+          default: window.gsap,
+          gsap: window.gsap,
+          ScrollTrigger: window.ScrollTrigger,
+        });
+      const createGsapScrollTriggerModule = () =>
+        normalizeExternalModule({
+          ...(window.ScrollTrigger || {}),
+          default: window.ScrollTrigger,
+          ScrollTrigger: window.ScrollTrigger,
+          gsap: window.gsap,
+        });
+      function createMissingExternalPlaceholder(specifier) {
+        const ReactModule = window.__reactESM || window.React;
+        let placeholderProxy = null;
+
+        const placeholderTarget = function AuraMissingExternalDependency(
+          firstArg,
+        ) {
+          if (
+            ReactModule &&
+            firstArg &&
+            typeof firstArg === "object" &&
+            !Array.isArray(firstArg)
+          ) {
+            return ReactModule.createElement(ReactModule.Fragment, null);
+          }
+
+          return placeholderProxy;
+        };
+
+        placeholderProxy = new Proxy(placeholderTarget, {
+          apply(target, thisArg, args) {
+            const firstArg = Array.isArray(args) ? args[0] : undefined;
+
+            if (
+              ReactModule &&
+              firstArg &&
+              typeof firstArg === "object" &&
+              !Array.isArray(firstArg)
+            ) {
+              return ReactModule.createElement(ReactModule.Fragment, null);
+            }
+
+            return placeholderProxy;
+          },
+          construct() {
+            return placeholderProxy;
+          },
+          get(target, prop) {
+            if (prop === "__esModule") {
+              return true;
+            }
+
+            if (prop === "default") {
+              return placeholderProxy;
+            }
+
+            if (prop === "then") {
+              return undefined;
+            }
+
+            if (prop === Symbol.toPrimitive) {
+              return () => "";
+            }
+
+            if (prop === "toString") {
+              return () => `[Missing external module: ${specifier}]`;
+            }
+
+            return placeholderProxy;
+          },
+        });
+
+        return placeholderProxy;
+      }
+
+      function createMissingExternalModuleShim(specifier, error) {
+        const fallbackValue = createMissingExternalPlaceholder(specifier);
+        const shimTarget = {
+          __esModule: true,
+          __auraPreserveModuleProxy: true,
+          __auraMissingExternalSpecifier: specifier,
+          __auraMissingExternalMessage:
+            error instanceof Error ? error.message : String(error || ""),
+          default: fallbackValue,
+        };
+
+        return new Proxy(shimTarget, {
+          get(target, prop) {
+            if (prop in target) {
+              return target[prop];
+            }
+
+            return fallbackValue;
+          },
+        });
+      }
+      const EXTERNAL_MODULE_VERSION_MAP = {
+        react: "18.3.1",
+        "react-dom": "18.3.1",
+        "react-spring": "10.0.3",
+        "@react-spring/web": "10.0.3",
+        "@react-spring/core": "10.0.3",
+        "@react-spring/animated": "10.0.3",
+        "@react-spring/shared": "10.0.3",
+        "@react-spring/types": "10.0.3",
+        "lucide-react": "0.462.0",
+        "unicornstudio-react": "2.1.4-1",
+        "@splinetool/react-spline": "2.2.6",
+        gsap: "3.12.7",
+        recharts: "2.12.7",
+        "framer-motion": "11.11.17",
+        "react-router-dom": "6.28.0",
+        clsx: "2.1.1",
+        "tailwind-merge": "2.5.4",
+        "class-variance-authority": "0.7.1",
+        "@radix-ui/react-slot": "1.1.1",
+      };
+      const BUNDLED_EXTERNAL_MODULE_ROOTS = new Set(["recharts"]);
+      const REACT_SPRING_INTERNAL_TYPES_PREFIX = "@react-spring/types/";
+      const BARE_IMPORT_PATTERN =
+        /(?:import\s+[^'"]*?\s+from\s+|import\s+|export\s+[^'"]*?\s+from\s+|import\s*\(\s*|require\s*\(\s*)["']([^"']+)["']/g;
+
+      function getPackageRoot(specifier) {
+        if (!specifier) {
+          return "";
+        }
+
+        if (specifier.startsWith("@")) {
+          const [scope, name] = specifier.split("/");
+          return scope && name ? `${scope}/${name}` : specifier;
+        }
+
+        return specifier.split("/")[0] || specifier;
+      }
+
+      function isBareImport(specifier) {
+        return (
+          !!specifier &&
+          !specifier.startsWith(".") &&
+          !specifier.startsWith("/") &&
+          !specifier.startsWith("@/") &&
+          !specifier.startsWith("~/") &&
+          !specifier.startsWith("src/") &&
+          !specifier.startsWith("http://") &&
+          !specifier.startsWith("https://") &&
+          !specifier.startsWith("data:")
+        );
+      }
+
+      function normalizeExternalSpecifier(specifier) {
+        if (typeof specifier !== "string") {
+          return specifier;
+        }
+
+        if (specifier.startsWith(REACT_SPRING_INTERNAL_TYPES_PREFIX)) {
+          return "@react-spring/types";
+        }
+
+        return specifier;
+      }
+
+      function shouldBundleExternalModule(packageRoot) {
+        return (
+          BUNDLED_EXTERNAL_MODULE_ROOTS.has(packageRoot) ||
+          packageRoot === "react-spring" ||
+          packageRoot.startsWith("@react-spring/")
+        );
+      }
+
+      function getExternalModuleUrl(specifier) {
+        const normalizedSpecifier = normalizeExternalSpecifier(specifier);
+
+        if (normalizedSpecifier === "react") {
+          return "https://esm.sh/react@18.3.1?dev";
+        }
+
+        if (normalizedSpecifier === "react-dom") {
+          return "https://esm.sh/react-dom@18.3.1?dev";
+        }
+
+        if (normalizedSpecifier === "react-dom/client") {
+          return "https://esm.sh/react-dom@18.3.1/client?dev";
+        }
+
+        if (normalizedSpecifier === "three") {
+          return "https://esm.sh/three@0.177.0";
+        }
+
+        if (normalizedSpecifier === "@react-three/fiber") {
+          return "https://esm.sh/@react-three/fiber@8.15.0?external=react,react-dom,three";
+        }
+
+        const packageRoot = getPackageRoot(normalizedSpecifier);
+        const version = EXTERNAL_MODULE_VERSION_MAP[packageRoot];
+        const versionedSpecifier = version
+          ? normalizedSpecifier.replace(
+              packageRoot,
+              `${packageRoot}@${version}`,
+            )
+          : normalizedSpecifier;
+        const queryParts = [];
+
+        if (shouldBundleExternalModule(packageRoot)) {
+          queryParts.push("bundle");
+        }
+
+        queryParts.push(`external=${encodeURIComponent("react,react-dom")}`);
+
+        return `https://esm.sh/${versionedSpecifier}?${queryParts.join("&")}`;
+      }
+
+      function getExternalModuleAliases(specifier) {
+        const aliases = new Set();
+        const normalizedSpecifier = normalizeExternalSpecifier(specifier);
+        const packageRoot = getPackageRoot(normalizedSpecifier);
+
+        aliases.add(specifier);
+        aliases.add(normalizedSpecifier);
+        if (normalizedSpecifier === packageRoot) {
+          aliases.add(packageRoot);
+        }
+
+        return [...aliases].filter(Boolean);
+      }
+
+      function getExternalModuleFromCache(specifier) {
+        for (const alias of getExternalModuleAliases(specifier)) {
+          if (
+            window.__externalESMModules &&
+            window.__externalESMModules[alias]
+          ) {
+            return window.__externalESMModules[alias];
+          }
+        }
+
+        return null;
+      }
+
+      function storeExternalModule(specifier, loadedModule) {
+        const normalizedModule =
+          loadedModule && loadedModule.__auraPreserveModuleProxy
+            ? loadedModule
+            : normalizeExternalModule(loadedModule);
+
+        for (const alias of getExternalModuleAliases(specifier)) {
+          window.__externalESMModules[alias] = normalizedModule;
+        }
+
+        return normalizedModule;
+      }
+
+      function collectBareImports(modules) {
+        const imports = new Set();
+
+        Object.entries(modules || {}).forEach(([path, code]) => {
+          const isScriptLikeModule =
+            path === "__bundle__" || /\.(jsx?|tsx?|mjs|cjs)$/i.test(path);
+
+          if (!isScriptLikeModule || typeof code !== "string") {
+            return;
+          }
+
+          for (const match of code.matchAll(BARE_IMPORT_PATTERN)) {
+            const specifier = match[1];
+
+            if (isBareImport(specifier)) {
+              imports.add(specifier);
+            }
+          }
+        });
+
+        return [...imports];
+      }
+
+      async function preloadExternalModules(specifiers) {
+        const externalImports = [...new Set(specifiers)]
+          .filter(isBareImport)
+          .filter((specifier) => !getExternalModuleFromCache(specifier));
+
+        window.__lastExternalImports = externalImports;
+
+        if (externalImports.length === 0) {
+          return;
+        }
+
+        await Promise.all(
+          externalImports.map(async (specifier) => {
+            const normalizedSpecifier = normalizeExternalSpecifier(specifier);
+            const packageRoot = getPackageRoot(normalizedSpecifier);
+
+            if (packageRoot === "@iconify/react") {
+              const iconifyModule =
+                window.__iconifyReactESM ||
+                normalizeExternalModule({
+                  Icon: (props) => window.React.createElement("span", props),
+                  InlineIcon: (props) =>
+                    window.React.createElement("span", props),
+                  default: (props) => window.React.createElement("span", props),
+                });
+
+              window.__iconifyReactESM = iconifyModule;
+              storeExternalModule(specifier, iconifyModule);
+              return;
+            }
+
+            if (packageRoot === "iconify-icon") {
+              storeExternalModule(
+                specifier,
+                normalizeExternalModule({
+                  default: {},
+                }),
+              );
+              return;
+            }
+
+            if (packageRoot === "gsap") {
+              const gsapModule =
+                normalizedSpecifier === "gsap/ScrollTrigger"
+                  ? window.__gsapScrollTriggerESM ||
+                    createGsapScrollTriggerModule()
+                  : window.__gsapESM || createGsapModule();
+
+              if (normalizedSpecifier === "gsap/ScrollTrigger") {
+                window.__gsapScrollTriggerESM = gsapModule;
+              } else {
+                window.__gsapESM = gsapModule;
+              }
+              storeExternalModule(specifier, gsapModule);
+              return;
+            }
+
+            const moduleUrl = getExternalModuleUrl(specifier);
+            try {
+              const loadedModule = await import(moduleUrl);
+              storeExternalModule(specifier, loadedModule);
+            } catch (error) {
+              console.warn(
+                `⚠️ Falling back to a missing-module shim for external import "${specifier}"`,
+                error,
+              );
+              storeExternalModule(
+                specifier,
+                createMissingExternalModuleShim(specifier, error),
+              );
+            }
+          }),
+        );
+
+        window.__loadedExternalImports = Object.keys(
+          window.__externalESMModules,
+        );
+      }
+
+      function getPreviewLocationPath() {
+        const pathname = window.location.pathname || "/";
+
+        if (pathname === "/preview-sandbox-v2.html") {
+          return null;
+        }
+
+        return `${pathname}${window.location.search || ""}${window.location.hash || ""}`;
+      }
+
+      function readStoredRefreshPath() {
+        try {
+          const storedPath = window.sessionStorage.getItem(
+            PREVIEW_REFRESH_PATH_STORAGE_KEY,
+          );
+          if (storedPath) {
+            window.sessionStorage.removeItem(PREVIEW_REFRESH_PATH_STORAGE_KEY);
+            return storedPath;
+          }
+        } catch (error) {
+          if (DEBUG)
+            console.warn("Unable to read stored preview refresh path", error);
+        }
+
+        return null;
+      }
+
+      function storeRefreshPath(path) {
+        const normalizedPath =
+          typeof path === "string" && path.trim()
+            ? path.trim()
+            : getPreviewLocationPath();
+
+        if (!normalizedPath) {
+          return;
+        }
+
+        try {
+          window.sessionStorage.setItem(
+            PREVIEW_REFRESH_PATH_STORAGE_KEY,
+            normalizedPath,
+          );
+        } catch (error) {
+          if (DEBUG)
+            console.warn("Unable to store preview refresh path", error);
+        }
+      }
+
+      function restorePendingRefreshPath() {
+        if (!pendingRefreshPath) {
+          return false;
+        }
+
+        const nextPath = pendingRefreshPath;
+        pendingRefreshPath = null;
+
+        try {
+          applyPreviewPath(nextPath, {
+            notifyParent: false,
+            dispatchPopstate: true,
+          });
+          return true;
+        } catch (error) {
+          console.warn("Unable to restore preview path after refresh", error);
+          return false;
+        }
+      }
+
+      function notifyParentOfLocationChange() {
+        const path = getPreviewLocationPath();
+
+        if (!path) {
+          return;
+        }
+
+        window.parent.postMessage(
+          {
+            type: "LOCATION_CHANGE",
+            path,
+          },
+          "*",
+        );
+      }
+
+      function normalizePreviewPath(path) {
+        if (typeof path !== "string" || !path.trim()) {
+          return "/";
+        }
+
+        try {
+          const parsed = new URL(path, window.location.origin);
+          const normalizedPathname =
+            parsed.pathname.replace(/\/+/g, "/").replace(/\/$/, "") || "/";
+
+          return `${normalizedPathname}${parsed.search}${parsed.hash}`;
+        } catch (error) {
+          const trimmedPath = path.trim();
+          return trimmedPath.startsWith("/") ? trimmedPath : `/${trimmedPath}`;
+        }
+      }
+
+      function findPreviewHashTarget(hash) {
+        if (typeof hash !== "string" || !hash.startsWith("#")) {
+          return null;
+        }
+
+        const decodedHash = decodeURIComponent(hash.slice(1));
+        if (!decodedHash) {
+          return null;
+        }
+
+        const targetById = document.getElementById(decodedHash);
+        if (targetById) {
+          return targetById;
+        }
+
+        const escapedHash =
+          window.CSS && typeof window.CSS.escape === "function"
+            ? window.CSS.escape(decodedHash)
+            : decodedHash.replace(/["\\]/g, "\\$&");
+
+        try {
+          return document.querySelector(`[name="${escapedHash}"]`);
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function scrollPreviewHashIntoView(hash, remainingAttempts = 24) {
+        if (typeof hash !== "string" || !hash.startsWith("#")) {
+          return;
+        }
+
+        const target = findPreviewHashTarget(hash);
+        if (target) {
+          target.scrollIntoView({ block: "start", inline: "nearest" });
+          return;
+        }
+
+        if (remainingAttempts <= 0) {
+          return;
+        }
+
+        window.requestAnimationFrame(() => {
+          scrollPreviewHashIntoView(hash, remainingAttempts - 1);
+        });
+      }
+
+      function getPreviewAnchorNavigationPath(anchor) {
+        if (!(anchor instanceof HTMLAnchorElement)) {
+          return null;
+        }
+
+        const rawHref = anchor.getAttribute("href");
+        if (typeof rawHref !== "string") {
+          return null;
+        }
+
+        const trimmedHref = rawHref.trim();
+        if (!trimmedHref || trimmedHref === "#") {
+          return null;
+        }
+
+        if (
+          /^(javascript|mailto|tel|data|blob):/i.test(trimmedHref) ||
+          anchor.hasAttribute("download")
+        ) {
+          return null;
+        }
+
+        if (anchor.target && anchor.target.toLowerCase() !== "_self") {
+          return null;
+        }
+
+        if (typeof anchor.rel === "string" && /\bexternal\b/i.test(anchor.rel)) {
+          return null;
+        }
+
+        try {
+          const targetUrl = new URL(anchor.href, window.location.href);
+          if (targetUrl.origin !== window.location.origin) {
+            return null;
+          }
+
+          const lastPathSegment =
+            targetUrl.pathname.split("/").filter(Boolean).pop() || "";
+          const looksLikeStaticAsset =
+            /\.[a-z0-9]{1,8}$/i.test(lastPathSegment) &&
+            !/\.html?$/i.test(lastPathSegment);
+
+          if (looksLikeStaticAsset) {
+            return null;
+          }
+
+          return `${targetUrl.pathname || "/"}${targetUrl.search}${targetUrl.hash}`;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function applyPreviewPath(path, options = {}) {
+        const normalizedPath = normalizePreviewPath(path);
+        const notifyParent = options.notifyParent !== false;
+        const dispatchPopstate = options.dispatchPopstate === true;
+        const dispatchHashchange = options.dispatchHashchange === true;
+        const historyMode = options.historyMode === "push" ? "push" : "replace";
+        const scrollToHash = options.scrollToHash === true;
+        const currentPath = `${window.location.pathname || "/"}${window.location.search || ""}${window.location.hash || ""}`;
+        const currentUrl = new URL(currentPath, window.location.origin);
+        const nextUrl = new URL(normalizedPath, window.location.origin);
+
+        window.__AURA_PREVIEW_ROUTE_PATH = normalizedPath;
+
+        if (currentPath !== normalizedPath) {
+          try {
+            const historyMethod =
+              historyMode === "push" ? "pushState" : "replaceState";
+
+            window.history[historyMethod](
+              window.history.state,
+              "",
+              normalizedPath,
+            );
+          } catch (error) {
+            console.warn("Unable to apply preview path", error);
+          }
+        }
+
+        if (dispatchPopstate) {
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        }
+
+        if (dispatchHashchange && currentUrl.hash !== nextUrl.hash) {
+          if (typeof HashChangeEvent === "function") {
+            window.dispatchEvent(
+              new HashChangeEvent("hashchange", {
+                oldURL: currentUrl.toString(),
+                newURL: nextUrl.toString(),
+              }),
+            );
+          } else {
+            window.dispatchEvent(new Event("hashchange"));
+          }
+        }
+
+        if (scrollToHash && nextUrl.hash) {
+          window.requestAnimationFrame(() => {
+            scrollPreviewHashIntoView(nextUrl.hash);
+          });
+        }
+
+        if (notifyParent) {
+          window.requestAnimationFrame(notifyParentOfLocationChange);
+        }
+
+        return normalizedPath;
+      }
+
+      if (!window.__auraPreviewLocationBridgeInstalled) {
+        const wrapHistoryMethod = (methodName) => {
+          const originalMethod = window.history[methodName].bind(
+            window.history,
+          );
+
+          window.history[methodName] = (...args) => {
+            const result = originalMethod(...args);
+            window.requestAnimationFrame(notifyParentOfLocationChange);
+            return result;
+          };
+        };
+
+        wrapHistoryMethod("pushState");
+        wrapHistoryMethod("replaceState");
+
+        window.addEventListener("popstate", () => {
+          window.requestAnimationFrame(notifyParentOfLocationChange);
+        });
+
+        window.addEventListener("hashchange", () => {
+          window.requestAnimationFrame(notifyParentOfLocationChange);
+        });
+
+        document.addEventListener("click", (event) => {
+          if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            !(event.target instanceof Element)
+          ) {
+            return;
+          }
+
+          const anchor = event.target.closest("a[href]");
+          const nextPath = getPreviewAnchorNavigationPath(anchor);
+
+          if (!nextPath) {
+            return;
+          }
+
+          const nextUrl = new URL(
+            normalizePreviewPath(nextPath),
+            window.location.origin,
+          );
+
+          event.preventDefault();
+          applyPreviewPath(nextPath, {
+            notifyParent: false,
+            dispatchPopstate: true,
+            dispatchHashchange: nextUrl.hash !== (window.location.hash || ""),
+            historyMode: "push",
+            scrollToHash: true,
+          });
+        });
+
+        window.__auraPreviewLocationBridgeInstalled = true;
+      }
+
+      function extractErrorLocationFromStack(stack) {
+        if (typeof stack !== "string" || !stack.trim()) {
+          return null;
+        }
+
+        const stackLines = stack.split("\n");
+        const patterns = [
+          /((?:src|app|pages|components|lib|utils)\/[^:\s)]+\.(?:jsx?|tsx?|mjs|cjs)):(\d+):(\d+)/,
+          /at\s+([^:\s)]+\.(?:jsx?|tsx?|mjs|cjs)):(\d+):(\d+)/,
+          /([^:\s)]+\.(?:jsx?|tsx?|mjs|cjs)):(\d+):(\d+)/,
+        ];
+
+        for (const stackLine of stackLines) {
+          for (const pattern of patterns) {
+            const match = stackLine.match(pattern);
+            if (!match) {
+              continue;
+            }
+
+            return {
+              source: normalizeProjectModulePath(match[1]),
+              line: Number(match[2]),
+              column: Number(match[3]),
+            };
+          }
+        }
+
+        return null;
+      }
+
+      function getModuleSnippet(source, line) {
+        const normalizedSource = normalizeProjectModulePath(source);
+        const moduleContent = __modules[normalizedSource];
+
+        if (
+          !normalizedSource ||
+          typeof moduleContent !== "string" ||
+          !Number.isFinite(line)
+        ) {
+          return null;
+        }
+
+        const lines = moduleContent.split(/\r?\n/);
+        const targetLine = Math.max(1, Math.min(lines.length, Number(line)));
+        const startLine = Math.max(1, targetLine - 1);
+        const endLine = Math.min(lines.length, targetLine + 1);
+        const snippetLines = [];
+
+        for (let currentLine = startLine; currentLine <= endLine; currentLine += 1) {
+          const marker = currentLine === targetLine ? ">" : " ";
+          snippetLines.push(
+            `${marker} ${String(currentLine).padStart(3, " ")} | ${lines[currentLine - 1] || ""}`,
+          );
+        }
+
+        return snippetLines.join("\n");
+      }
+
+      function buildErrorPayload(title, error, options = {}) {
+        const baseMessage =
+          error instanceof Error
+            ? error.message
+            : typeof error === "string"
+              ? error
+              : String(error || options.message || "Preview error");
+        const stack =
+          typeof options.stack === "string"
+            ? options.stack
+            : error instanceof Error
+              ? error.stack
+              : undefined;
+        const explicitLoc =
+          error &&
+          typeof error === "object" &&
+          error.loc &&
+          typeof error.loc === "object"
+            ? error.loc
+            : null;
+        const stackLoc = extractErrorLocationFromStack(stack);
+        const source =
+          normalizeProjectModulePath(options.source) ||
+          normalizeProjectModulePath(explicitLoc?.filename) ||
+          normalizeProjectModulePath(stackLoc?.source) ||
+          null;
+        const line =
+          Number.isFinite(options.line)
+            ? Number(options.line)
+            : Number.isFinite(explicitLoc?.line)
+              ? Number(explicitLoc.line)
+              : Number.isFinite(stackLoc?.line)
+                ? Number(stackLoc.line)
+                : null;
+        const column =
+          Number.isFinite(options.column)
+            ? Number(options.column)
+            : Number.isFinite(explicitLoc?.column)
+              ? Number(explicitLoc.column) + 1
+              : Number.isFinite(stackLoc?.column)
+                ? Number(stackLoc.column)
+                : null;
+        const snippet =
+          typeof options.snippet === "string"
+            ? options.snippet
+            : source && line
+              ? getModuleSnippet(source, line)
+              : null;
+
+        return {
+          title,
+          error: baseMessage,
+          stack,
+          source,
+          line,
+          column,
+          snippet,
+        };
+      }
+
+      function attachErrorPayload(error, payload) {
+        if (!error || typeof error !== "object") {
+          return error;
+        }
+
+        error.__auraPreviewErrorPayload = payload;
+        return error;
+      }
+
+      function getAttachedErrorPayload(error) {
+        if (
+          error &&
+          typeof error === "object" &&
+          error.__auraPreviewErrorPayload &&
+          typeof error.__auraPreviewErrorPayload === "object"
+        ) {
+          return error.__auraPreviewErrorPayload;
+        }
+
+        return null;
+      }
+
+      function notifyParentOfRenderError(payload) {
+        try {
+          window.parent.postMessage(
+            {
+              type: "RENDER_ERROR",
+              ...payload,
+            },
+            "*",
+          );
+        } catch (error) {
+          console.error("Unable to notify parent about preview error", error);
+        }
+      }
+
+      // Error logging (console only - parent UI renders the status)
+      function showError(title, message, stack, details = {}) {
+        console.error("❌", title);
+        console.error("Message:", message);
+        if (details.source) {
+          const location = `${details.source}:${details.line || "?"}:${details.column || "?"}`;
+          console.error("Location:", location);
+        }
+        if (details.snippet) {
+          console.error("Snippet:\n" + details.snippet);
+        }
+        if (stack) {
+          console.error("Stack:", stack);
+        }
+      }
+
+      function normalizeProjectModulePath(path) {
+        if (typeof path !== "string") {
+          return "";
+        }
+
+        return path
+          .replace(/[?#].*$/, "")
+          .replace(/^\/+/, "")
+          .replace(/\\/g, "/")
+          .replace(/\/+/g, "/")
+          .trim();
+      }
+
+      function resolveModuleCandidatePath(path, modules = __modules) {
+        const normalizedPath = normalizeProjectModulePath(path);
+        if (!normalizedPath) {
+          return null;
+        }
+
+        const candidates = normalizedPath.match(/\.[a-z0-9]+$/i)
+          ? [normalizedPath]
+          : [
+              normalizedPath,
+              `${normalizedPath}.jsx`,
+              `${normalizedPath}.js`,
+              `${normalizedPath}.tsx`,
+              `${normalizedPath}.ts`,
+              `${normalizedPath}.css`,
+              `${normalizedPath}.scss`,
+              `${normalizedPath}.sass`,
+              `${normalizedPath}.less`,
+              `${normalizedPath}/index.jsx`,
+              `${normalizedPath}/index.js`,
+              `${normalizedPath}/index.tsx`,
+              `${normalizedPath}/index.ts`,
+              `${normalizedPath}/index.css`,
+              `${normalizedPath}/index.scss`,
+              `${normalizedPath}/index.sass`,
+              `${normalizedPath}/index.less`,
+            ];
+
+        for (const candidate of candidates) {
+          if (Object.prototype.hasOwnProperty.call(modules, candidate)) {
+            return candidate;
+          }
+        }
+
+        return null;
+      }
+
+      function resolveProjectModulePath(specifier, modules = __modules) {
+        if (typeof specifier !== "string" || !specifier.trim()) {
+          return null;
+        }
+
+        const normalizedSpecifier = normalizeProjectModulePath(specifier);
+        if (!normalizedSpecifier) {
+          return null;
+        }
+
+        const candidateBases = [];
+        const addCandidateBase = (value) => {
+          const normalizedValue = normalizeProjectModulePath(value);
+          if (!normalizedValue || candidateBases.includes(normalizedValue)) {
+            return;
+          }
+
+          candidateBases.push(normalizedValue);
+        };
+
+        if (
+          normalizedSpecifier.startsWith("@/") ||
+          normalizedSpecifier.startsWith("~/")
+        ) {
+          const projectRelativePath = normalizedSpecifier.slice(2);
+          addCandidateBase(projectRelativePath);
+          addCandidateBase(`src/${projectRelativePath}`);
+        } else if (specifier.startsWith("/")) {
+          addCandidateBase(normalizedSpecifier);
+          addCandidateBase(`src/${normalizedSpecifier}`);
+        } else if (normalizedSpecifier.startsWith("src/")) {
+          addCandidateBase(normalizedSpecifier);
+        } else {
+          return null;
+        }
+
+        for (const basePath of candidateBases) {
+          const resolvedPath = resolveModuleCandidatePath(basePath, modules);
+          if (resolvedPath) {
+            return resolvedPath;
+          }
+        }
+
+        return null;
+      }
+
+      // Resolve module path
+      function resolveModulePath(fromPath, importPath) {
+        // External packages
+        if (!importPath.startsWith(".")) {
+          return resolveProjectModulePath(importPath) || importPath;
+        }
+
+        // Relative import
+        const fromDir = fromPath.split("/").slice(0, -1).join("/");
+        const parts = importPath.split("/");
+        const dirParts = fromDir ? fromDir.split("/") : [];
+
+        for (const part of parts) {
+          if (part === "..") {
+            dirParts.pop();
+          } else if (part !== ".") {
+            dirParts.push(part);
+          }
+        }
+
+        const resolved = dirParts.join("/");
+
+        return resolveModuleCandidatePath(resolved) || resolved;
+      }
+
+      function resolveRenderableModuleExport(loadedModule) {
+        if (typeof loadedModule === "function") {
+          return loadedModule;
+        }
+
+        if (loadedModule && typeof loadedModule.default === "function") {
+          return loadedModule.default;
+        }
+
+        if (loadedModule && typeof loadedModule === "object") {
+          const firstFunctionExport = Object.values(loadedModule).find(
+            (value) => typeof value === "function",
+          );
+
+          if (typeof firstFunctionExport === "function") {
+            return firstFunctionExport;
+          }
+        }
+
+        return loadedModule;
+      }
+
+      // Require implementation (ESM-aware)
+      function require(modulePath) {
+        const resolvedLocalModulePath = resolveProjectModulePath(modulePath);
+        if (resolvedLocalModulePath) {
+          modulePath = resolvedLocalModulePath;
+        }
+
+        // Check cache
+        if (__cache[modulePath]) {
+          return __cache[modulePath];
+        }
+
+        const cachedExternalModule = getExternalModuleFromCache(modulePath);
+        if (cachedExternalModule) {
+          return cachedExternalModule;
+        }
+
+        // External dependencies (ESM modules)
+        if (modulePath === "react") {
+          if (!window.__reactESM) {
+            console.error("❌ React ESM module not loaded");
+            throw new Error("React ESM module not loaded");
+          }
+          return window.__reactESM;
+        }
+
+        if (modulePath === "react-dom") {
+          if (!window.__reactDomESM) {
+            console.error("❌ ReactDOM ESM module not loaded");
+            throw new Error("ReactDOM ESM module not loaded");
+          }
+          return window.__reactDomESM;
+        }
+
+        if (modulePath === "react-dom/client") {
+          if (!window.__reactDomClientESM) {
+            console.error("❌ ReactDOM client ESM module not loaded");
+            throw new Error("ReactDOM client ESM module not loaded");
+          }
+          return window.__reactDomClientESM;
+        }
+
+        if (modulePath === "lucide-react") {
+          if (!window.__lucideReactESM) {
+            console.warn(
+              "⚠️ lucide-react ESM module not yet loaded, using fallback placeholder icons",
+            );
+            // Return a Proxy that returns placeholder components for any icon
+            return new Proxy(
+              {},
+              {
+                get: function (target, iconName) {
+                  // Return a placeholder React component for any icon
+                  return function PlaceholderIcon(props) {
+                    return window.React.createElement(
+                      "svg",
+                      {
+                        ...props,
+                        xmlns: "http://www.w3.org/2000/svg",
+                        width: props.width || props.size || 24,
+                        height: props.height || props.size || 24,
+                        viewBox: "0 0 24 24",
+                        fill: "none",
+                        stroke: "currentColor",
+                        strokeWidth: "2",
+                        strokeLinecap: "round",
+                        strokeLinejoin: "round",
+                        className: props.className,
+                      },
+                      window.React.createElement("circle", {
+                        cx: "12",
+                        cy: "12",
+                        r: "10",
+                      }),
+                    );
+                  };
+                },
+              },
+            );
+          }
+          return window.__lucideReactESM;
+        }
+
+        if (modulePath === "unicornstudio-react") {
+          if (!window.__unicornStudioESM) {
+            console.warn(
+              "⚠️ unicornstudio-react ESM module not yet loaded, using fallback placeholder",
+            );
+            // Return a placeholder component that shows loading state
+            const Placeholder = (props) => {
+              return window.React.createElement(
+                "div",
+                {
+                  style: {
+                    width: "100%",
+                    height: "100vh",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background:
+                      "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                    color: "white",
+                    fontSize: "14px",
+                  },
+                },
+                "Loading Unicorn Studio scene...",
+              );
+            };
+            return {
+              default: Placeholder,
+              UnicornScene: Placeholder,
+              __esModule: true,
+            };
+          }
+          // Return ESM module with proper exports
+          return {
+            default:
+              window.__unicornStudioESM.default || window.__unicornStudioESM,
+            UnicornScene:
+              window.__unicornStudioESM.default || window.__unicornStudioESM,
+            __esModule: true,
+          };
+        }
+
+        if (modulePath === "@iconify/react") {
+          if (!window.__iconifyReactESM) {
+            window.__iconifyReactESM = normalizeExternalModule({
+              Icon: (props) => window.React.createElement("span", props),
+              InlineIcon: (props) => window.React.createElement("span", props),
+              default: (props) => window.React.createElement("span", props),
+            });
+          }
+
+          return window.__iconifyReactESM;
+        }
+
+        // Find module
+        const moduleCode = __modules[modulePath];
+        if (!moduleCode) {
+          throw new Error(`Module not found: ${modulePath}`);
+        }
+
+        // Transform and execute
+        try {
+          // Skip transformation for CSS files - they're already injected via injectCSS()
+          if (modulePath.endsWith(".css")) {
+            if (DEBUG)
+              console.log(
+                "⏩ Skipping Babel transform for CSS file:",
+                modulePath,
+              );
+            return { default: "", __esModule: true };
+          }
+
+          if (modulePath.endsWith(".json")) {
+            const parsedJson = JSON.parse(moduleCode);
+            __cache[modulePath] = {
+              default: parsedJson,
+              ...(
+                parsedJson &&
+                typeof parsedJson === "object" &&
+                !Array.isArray(parsedJson)
+                  ? parsedJson
+                  : {}
+              ),
+              __esModule: true,
+            };
+            return __cache[modulePath];
+          }
+
+          // Create module context
+          const module = { exports: {} };
+          const exports = module.exports;
+
+          if (window.__AURA_PREVIEW_PRECOMPILED === true) {
+            const executableCode = `${moduleCode}\n//# sourceURL=${modulePath}`;
+            const factory = eval(executableCode);
+
+            if (typeof factory !== "function") {
+              throw new Error(
+                `Precompiled module "${modulePath}" did not evaluate to an executable factory`,
+              );
+            }
+
+            const evaluated = factory(
+              module,
+              exports,
+              require,
+              window.React,
+              window.ReactDOM,
+            );
+            __cache[modulePath] = evaluated || module.exports;
+            return __cache[modulePath];
+          }
+
+          // Transform JSX/TypeScript to JavaScript using Babel
+          const transformed = Babel.transform(moduleCode, {
+            presets: [
+              ["env", { modules: "commonjs" }],
+              ["react", { runtime: "classic", development: true }],
+              "typescript",
+            ],
+            filename: modulePath,
+          }).code;
+
+          // Debug: Log transformed code for UnicornScene component
+          if (
+            DEBUG &&
+            (modulePath.includes("UnicornMaskedBackground") ||
+              modulePath.includes("UnicornStudioBackground"))
+          ) {
+            console.log("🔍 Transformed code for", modulePath);
+            console.log(transformed);
+          }
+
+          // Resolve relative imports in the transformed code
+          const resolvedCode = transformed.replace(
+            /require\s*\(\s*['"]([^'"]+)['"]\s*\)/g,
+            (match, importPath) => {
+              const resolved = resolveModulePath(modulePath, importPath);
+              return `require('${resolved}')`;
+            },
+          );
+
+          // Execute in module scope
+          const executableCode = `${resolvedCode}\n//# sourceURL=${modulePath}`;
+          const factory = new Function(
+            "module",
+            "exports",
+            "require",
+            "React",
+            "ReactDOM",
+            executableCode,
+          );
+          factory(module, exports, require, window.React, window.ReactDOM);
+
+          // Cache the full module namespace so named exports stay available.
+          __cache[modulePath] = module.exports;
+          return __cache[modulePath];
+        } catch (error) {
+          console.error(`Error loading module ${modulePath}:`, error);
+          const payload = buildErrorPayload(
+            `Module Load Error: ${modulePath}`,
+            error,
+            {
+              source: modulePath,
+            },
+          );
+          throw attachErrorPayload(error, payload);
+        }
+      }
+
+      // Cache React root instance (create once, reuse for re-renders)
+      let __reactRoot = null;
+      pendingRefreshPath = readStoredRefreshPath();
+
+      const MANAGED_PREVIEW_HEAD_ATTR = "data-aura-preview-head";
+      const TAILWIND_CONFIG_FILE_PATTERN =
+        /(?:^|\/)tailwind\.config\.(?:[cm]?[jt]sx?)$/i;
+      const PREVIEW_FONT_CLASS_TO_GOOGLE_FONT = {
+        "font-inter": "Inter:wght@300;400;500;600;700;800;900",
+        "font-geist": "Geist:wght@300;400;500;600;700",
+        "font-ibm-sans": "IBM+Plex+Sans:wght@300;400;500;600;700",
+        "font-ibm-serif": "IBM+Plex+Serif:wght@300;400;500;600;700",
+        "font-ibm-mono": "IBM+Plex+Mono:wght@300;400;500;600;700",
+        "font-roboto": "Roboto:wght@300;400;500;600;700",
+        "font-montserrat": "Montserrat:wght@300;400;500;600;700",
+        "font-poppins": "Poppins:wght@300;400;500;600;700",
+        "font-playfair": "Playfair+Display:wght@400;500;600;700;900",
+        "font-instrument-serif": "Instrument+Serif:wght@400;500;600;700",
+        "font-merriweather": "Merriweather:wght@300;400;700;900",
+        "font-bricolage": "Bricolage+Grotesque:wght@300;400;500;600;700",
+        "font-jakarta": "Plus+Jakarta+Sans:wght@300;400;500;600;700;800",
+        "font-manrope": "Manrope:wght@300;400;500;600;700;800",
+        "font-space-grotesk": "Space+Grotesk:wght@300;400;500;600;700",
+        "font-work-sans": "Work+Sans:wght@300;400;500;600;700;800",
+        "font-pt-serif": "PT+Serif:wght@400;700",
+        "font-geist-mono": "Geist+Mono:wght@300;400;500;600;700",
+        "font-space-mono": "Space+Mono:wght@400;700",
+        "font-quicksand": "Quicksand:wght@300;400;500;600;700",
+        "font-nunito": "Nunito:wght@300;400;500;600;700;800",
+        "font-newsreader": "Newsreader:opsz,wght@6..72,400..800",
+        "font-google-sans-flex": "Google+Sans+Flex:wght@400;500;600;700",
+        "font-oswald": "Oswald:wght@300;400;500;600;700",
+        "font-dm-sans": "DM+Sans:wght@300;400;500;600;700",
+        "font-cormorant": "Cormorant+Garamond:wght@300;400;500;600;700",
+      };
+      const PREVIEW_FONT_CLASS_TO_CSS = {
+        "font-inter":
+          ".font-inter { font-family: 'Inter', sans-serif !important; }",
+        "font-geist":
+          ".font-geist { font-family: 'Geist', sans-serif !important; }",
+        "font-ibm-sans":
+          ".font-ibm-sans { font-family: 'IBM Plex Sans', sans-serif !important; }",
+        "font-ibm-serif":
+          ".font-ibm-serif { font-family: 'IBM Plex Serif', serif !important; }",
+        "font-ibm-mono":
+          ".font-ibm-mono { font-family: 'IBM Plex Mono', monospace !important; }",
+        "font-roboto":
+          ".font-roboto { font-family: 'Roboto', sans-serif !important; }",
+        "font-montserrat":
+          ".font-montserrat { font-family: 'Montserrat', sans-serif !important; }",
+        "font-poppins":
+          ".font-poppins { font-family: 'Poppins', sans-serif !important; }",
+        "font-playfair":
+          ".font-playfair { font-family: 'Playfair Display', serif !important; }",
+        "font-instrument-serif":
+          ".font-instrument-serif { font-family: 'Instrument Serif', serif !important; }",
+        "font-merriweather":
+          ".font-merriweather { font-family: 'Merriweather', serif !important; }",
+        "font-bricolage":
+          ".font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }",
+        "font-jakarta":
+          ".font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }",
+        "font-manrope":
+          ".font-manrope { font-family: 'Manrope', sans-serif !important; }",
+        "font-space-grotesk":
+          ".font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }",
+        "font-work-sans":
+          ".font-work-sans { font-family: 'Work Sans', sans-serif !important; }",
+        "font-pt-serif":
+          ".font-pt-serif { font-family: 'PT Serif', serif !important; }",
+        "font-geist-mono":
+          ".font-geist-mono { font-family: 'Geist Mono', monospace !important; }",
+        "font-space-mono":
+          ".font-space-mono { font-family: 'Space Mono', monospace !important; }",
+        "font-quicksand":
+          ".font-quicksand { font-family: 'Quicksand', sans-serif !important; }",
+        "font-nunito":
+          ".font-nunito { font-family: 'Nunito', sans-serif !important; }",
+        "font-newsreader":
+          ".font-newsreader { font-family: 'Newsreader', serif !important; }",
+        "font-google-sans-flex":
+          ".font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }",
+        "font-oswald":
+          ".font-oswald { font-family: 'Oswald', sans-serif !important; }",
+        "font-dm-sans":
+          ".font-dm-sans { font-family: 'DM Sans', sans-serif !important; }",
+        "font-cormorant":
+          ".font-cormorant { font-family: 'Cormorant Garamond', serif !important; }",
+      };
+      const MANAGED_PREVIEW_FONT_ATTR = "data-aura-preview-font";
+      const DEFAULT_TAILWIND_FONT_FAMILIES = {
+        sans: ["ui-sans-serif", "system-ui", "sans-serif"],
+        serif: [
+          "ui-serif",
+          "Georgia",
+          "Cambria",
+          '"Times New Roman"',
+          "Times",
+          "serif",
+        ],
+        mono: [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          '"Liberation Mono"',
+          '"Courier New"',
+          "monospace",
+        ],
+      };
+
+      function escapeRegExp(value) {
+        return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function isPlainObject(value) {
+        return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+      }
+
+      function isAbsoluteHttpUrl(value) {
+        if (typeof value !== "string" || !value.trim()) {
+          return false;
+        }
+
+        try {
+          const resolvedUrl = new URL(value, window.location.origin);
+          return (
+            resolvedUrl.protocol === "http:" ||
+            resolvedUrl.protocol === "https:"
+          );
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function shouldCopyHeadLink(linkElement) {
+        const relValue = (linkElement.getAttribute("rel") || "").toLowerCase();
+        const hrefValue = linkElement.getAttribute("href") || "";
+
+        if (!relValue || !hrefValue || !isAbsoluteHttpUrl(hrefValue)) {
+          return false;
+        }
+
+        const relTokens = relValue.split(/\s+/).filter(Boolean);
+
+        if (relTokens.includes("stylesheet")) {
+          return true;
+        }
+
+        return relTokens.some((token) =>
+          [
+            "preconnect",
+            "dns-prefetch",
+            "preload",
+            "prefetch",
+            "modulepreload",
+          ].includes(token),
+        );
+      }
+
+      function waitForHeadLinkLoad(linkElement) {
+        return new Promise((resolve) => {
+          const finish = () => {
+            linkElement.removeEventListener("load", finish);
+            linkElement.removeEventListener("error", finish);
+            resolve();
+          };
+
+          if (linkElement.rel === "stylesheet" && linkElement.sheet) {
+            resolve();
+            return;
+          }
+
+          linkElement.addEventListener("load", finish, { once: true });
+          linkElement.addEventListener("error", finish, { once: true });
+          window.setTimeout(finish, 2500);
+        });
+      }
+
+      function collectPreviewFontClasses(modules) {
+        const detectedClasses = new Set();
+        const moduleContents = Object.values(modules || {}).filter(
+          (content) => typeof content === "string" && content.trim(),
+        );
+
+        Object.keys(PREVIEW_FONT_CLASS_TO_CSS).forEach((fontClass) => {
+          const classPattern = new RegExp(
+            `(^|[^A-Za-z0-9_-])${escapeRegExp(fontClass)}(?=$|[^A-Za-z0-9_-])`,
+          );
+
+          if (moduleContents.some((content) => classPattern.test(content))) {
+            detectedClasses.add(fontClass);
+          }
+        });
+
+        return Array.from(detectedClasses);
+      }
+
+      function hasHeadLinkWithHrefSubstring(substring) {
+        return Array.from(document.head.querySelectorAll("link")).some((link) =>
+          (link.getAttribute("href") || "").includes(substring),
+        );
+      }
+
+      function hasFontUtilityStyle(fontClass) {
+        return Array.from(document.head.querySelectorAll("style")).some(
+          (style) =>
+            (style.textContent || "").includes(`.${fontClass} { font-family:`),
+        );
+      }
+
+      function findTailwindConfigModule(modules) {
+        const configPath = Object.keys(modules || {}).find((path) =>
+          TAILWIND_CONFIG_FILE_PATTERN.test(path),
+        );
+
+        if (!configPath) {
+          return null;
+        }
+
+        const configSource = modules[configPath];
+        if (typeof configSource !== "string" || !configSource.trim()) {
+          return null;
+        }
+
+        return {
+          path: configPath,
+          source: configSource,
+        };
+      }
+
+      function createTailwindConfigRequire() {
+        const defaultTheme = {
+          fontFamily: DEFAULT_TAILWIND_FONT_FAMILIES,
+        };
+        const tailwindPlugin = (...args) => ({
+          handler: typeof args[0] === "function" ? args[0] : null,
+        });
+        tailwindPlugin.withOptions = () => tailwindPlugin;
+
+        return (specifier) => {
+          if (specifier === "tailwindcss/defaultTheme") {
+            return {
+              ...defaultTheme,
+              default: defaultTheme,
+              fontFamily: defaultTheme.fontFamily,
+            };
+          }
+
+          if (specifier === "tailwindcss/plugin") {
+            return {
+              default: tailwindPlugin,
+              withOptions: tailwindPlugin.withOptions,
+            };
+          }
+
+          return {};
+        };
+      }
+
+      function evaluateTailwindConfig(source, modulePath) {
+        if (typeof source !== "string" || !source.trim()) {
+          return null;
+        }
+
+        try {
+          const transformed = Babel.transform(source, {
+            presets: [["env", { modules: "commonjs" }], "typescript"],
+            filename: modulePath || "tailwind.config.js",
+          }).code;
+
+          const module = { exports: {} };
+          const exports = module.exports;
+          const require = createTailwindConfigRequire();
+          const factory = new Function(
+            "module",
+            "exports",
+            "require",
+            `${transformed}\nreturn module.exports;`,
+          );
+          const evaluated = factory(module, exports, require);
+
+          if (isPlainObject(evaluated?.default)) {
+            return evaluated.default;
+          }
+
+          if (isPlainObject(evaluated)) {
+            return evaluated;
+          }
+        } catch (error) {
+          console.warn(
+            "Failed to evaluate Tailwind config for preview font utilities",
+            error,
+          );
+        }
+
+        return null;
+      }
+
+      function collectTailwindFontFamilyTokens(value) {
+        if (typeof value === "string") {
+          return value
+            .split(",")
+            .map((token) => token.trim())
+            .filter(Boolean);
+        }
+
+        if (!Array.isArray(value)) {
+          return [];
+        }
+
+        return value.flatMap((entry) => {
+          if (typeof entry === "string") {
+            return entry.trim() ? [entry.trim()] : [];
+          }
+
+          if (Array.isArray(entry)) {
+            return collectTailwindFontFamilyTokens(entry);
+          }
+
+          return [];
+        });
+      }
+
+      function extractTailwindFontUtilityCss(modules) {
+        const configModule = findTailwindConfigModule(modules);
+        if (!configModule) {
+          return "";
+        }
+
+        const config = evaluateTailwindConfig(
+          configModule.source,
+          configModule.path,
+        );
+        if (!isPlainObject(config)) {
+          return "";
+        }
+
+        const theme = isPlainObject(config.theme) ? config.theme : {};
+        const baseFontFamily = isPlainObject(theme.fontFamily)
+          ? theme.fontFamily
+          : {};
+        const extendedFontFamily = isPlainObject(theme.extend?.fontFamily)
+          ? theme.extend.fontFamily
+          : {};
+        const mergedFontFamilies = {
+          ...baseFontFamily,
+          ...extendedFontFamily,
+        };
+
+        return Object.entries(mergedFontFamilies)
+          .map(([key, value]) => {
+            if (!/^[A-Za-z0-9_-]+$/.test(key)) {
+              return "";
+            }
+
+            const fontTokens = collectTailwindFontFamilyTokens(value);
+            if (fontTokens.length === 0) {
+              return "";
+            }
+
+            return `.font-${key} { font-family: ${fontTokens.join(", ")} !important; }`;
+          })
+          .filter(Boolean)
+          .join("\n");
+      }
+
+      function syncTailwindFontUtilities(modules) {
+        const tailwindFontUtilityCss = extractTailwindFontUtilityCss(modules);
+        if (!tailwindFontUtilityCss) {
+          return;
+        }
+
+        const fontStyle = document.createElement("style");
+        fontStyle.setAttribute(MANAGED_PREVIEW_HEAD_ATTR, "true");
+        fontStyle.setAttribute(
+          MANAGED_PREVIEW_FONT_ATTR,
+          "tailwind-config-font-utilities",
+        );
+        fontStyle.textContent = tailwindFontUtilityCss;
+        document.head.appendChild(fontStyle);
+      }
+
+      async function syncPreviewFontUtilities(modules) {
+        const detectedFontClasses = collectPreviewFontClasses(modules);
+        if (detectedFontClasses.length === 0) {
+          return;
+        }
+
+        const pendingFontLoads = [];
+
+        if (!hasHeadLinkWithHrefSubstring("fonts.googleapis.com")) {
+          const preconnectGoogle = document.createElement("link");
+          preconnectGoogle.rel = "preconnect";
+          preconnectGoogle.href = "https://fonts.googleapis.com";
+          preconnectGoogle.setAttribute(MANAGED_PREVIEW_HEAD_ATTR, "true");
+          preconnectGoogle.setAttribute(
+            MANAGED_PREVIEW_FONT_ATTR,
+            "preconnect-googleapis",
+          );
+          document.head.appendChild(preconnectGoogle);
+        }
+
+        if (!hasHeadLinkWithHrefSubstring("fonts.gstatic.com")) {
+          const preconnectGstatic = document.createElement("link");
+          preconnectGstatic.rel = "preconnect";
+          preconnectGstatic.href = "https://fonts.gstatic.com";
+          preconnectGstatic.setAttribute("crossorigin", "");
+          preconnectGstatic.setAttribute(MANAGED_PREVIEW_HEAD_ATTR, "true");
+          preconnectGstatic.setAttribute(
+            MANAGED_PREVIEW_FONT_ATTR,
+            "preconnect-gstatic",
+          );
+          document.head.appendChild(preconnectGstatic);
+        }
+
+        detectedFontClasses.forEach((fontClass) => {
+          const googleFontSpec = PREVIEW_FONT_CLASS_TO_GOOGLE_FONT[fontClass];
+          const fontUtilityCss = PREVIEW_FONT_CLASS_TO_CSS[fontClass];
+
+          if (
+            googleFontSpec &&
+            !hasHeadLinkWithHrefSubstring(`family=${googleFontSpec}`)
+          ) {
+            const fontLink = document.createElement("link");
+            fontLink.rel = "stylesheet";
+            fontLink.href = `https://fonts.googleapis.com/css2?family=${googleFontSpec}&display=swap`;
+            fontLink.setAttribute(MANAGED_PREVIEW_HEAD_ATTR, "true");
+            fontLink.setAttribute(MANAGED_PREVIEW_FONT_ATTR, fontClass);
+            document.head.appendChild(fontLink);
+            pendingFontLoads.push(waitForHeadLinkLoad(fontLink));
+          }
+
+          if (fontUtilityCss && !hasFontUtilityStyle(fontClass)) {
+            const fontStyle = document.createElement("style");
+            fontStyle.setAttribute(MANAGED_PREVIEW_HEAD_ATTR, "true");
+            fontStyle.setAttribute(
+              MANAGED_PREVIEW_FONT_ATTR,
+              `${fontClass}-style`,
+            );
+            fontStyle.textContent = fontUtilityCss;
+            document.head.appendChild(fontStyle);
+          }
+        });
+
+        if (pendingFontLoads.length > 0) {
+          await Promise.allSettled(pendingFontLoads);
+        }
+      }
+
+      function resetManagedPreviewHead() {
+        document
+          .querySelectorAll(`[${MANAGED_PREVIEW_HEAD_ATTR}="true"]`)
+          .forEach((element) => element.remove());
+      }
+
+      function syncBodyShell(sourceBody) {
+        const nextClassName = sourceBody?.getAttribute("class") || "";
+        const nextStyle = sourceBody?.getAttribute("style") || "";
+        const nextDir = sourceBody?.getAttribute("dir") || "";
+
+        if (nextClassName) {
+          document.body.setAttribute("class", nextClassName);
+        } else {
+          document.body.removeAttribute("class");
+        }
+
+        if (nextStyle) {
+          document.body.setAttribute("style", nextStyle);
+        } else {
+          document.body.removeAttribute("style");
+        }
+
+        if (nextDir) {
+          document.body.setAttribute("dir", nextDir);
+        } else {
+          document.body.removeAttribute("dir");
+        }
+      }
+
+      async function syncPreviewDocumentShell(modules) {
+        resetManagedPreviewHead();
+
+        const htmlSource =
+          modules["index.html"] || modules["public/index.html"] || "";
+
+        if (typeof htmlSource !== "string" || !htmlSource.trim()) {
+          document.title = "Preview Sandbox";
+          document.documentElement.setAttribute("lang", "en");
+          syncBodyShell(null);
+          return;
+        }
+
+        const parsedDocument = new DOMParser().parseFromString(
+          htmlSource,
+          "text/html",
+        );
+        const requestedTitle = parsedDocument.title?.trim();
+        const requestedLang =
+          parsedDocument.documentElement.getAttribute("lang") || "en";
+        const pendingHeadLoads = [];
+
+        document.title = requestedTitle || "Preview Sandbox";
+        document.documentElement.setAttribute("lang", requestedLang);
+
+        Array.from(parsedDocument.head.children).forEach((node) => {
+          const tagName = node.tagName.toLowerCase();
+
+          if (tagName === "title") {
+            return;
+          }
+
+          if (tagName === "style") {
+            const clonedStyle = node.cloneNode(true);
+            clonedStyle.setAttribute(MANAGED_PREVIEW_HEAD_ATTR, "true");
+            document.head.appendChild(clonedStyle);
+            return;
+          }
+
+          if (tagName === "link" && shouldCopyHeadLink(node)) {
+            const clonedLink = node.cloneNode(true);
+            clonedLink.setAttribute(MANAGED_PREVIEW_HEAD_ATTR, "true");
+            document.head.appendChild(clonedLink);
+
+            pendingHeadLoads.push(waitForHeadLinkLoad(clonedLink));
+          }
+        });
+
+        syncBodyShell(parsedDocument.body);
+
+        if (pendingHeadLoads.length > 0) {
+          await Promise.allSettled(pendingHeadLoads);
+        }
+      }
+
+      const GENERIC_FONT_FAMILIES = new Set([
+        "serif",
+        "sans-serif",
+        "monospace",
+        "cursive",
+        "fantasy",
+        "system-ui",
+        "ui-serif",
+        "ui-sans-serif",
+        "ui-monospace",
+        "emoji",
+        "math",
+        "fangsong",
+        "inherit",
+        "initial",
+        "unset",
+      ]);
+
+      function extractFontFamilyNames(fontFamilyValue) {
+        if (typeof fontFamilyValue !== "string" || !fontFamilyValue.trim()) {
+          return [];
+        }
+
+        return fontFamilyValue
+          .split(",")
+          .map((family) => family.trim().replace(/^['"]+|['"]+$/g, ""))
+          .filter((family) => {
+            if (!family) {
+              return false;
+            }
+
+            return !GENERIC_FONT_FAMILIES.has(family.toLowerCase());
+          });
+      }
+
+      function collectRenderedFontFamilies(rootElement) {
+        if (!rootElement || typeof window.getComputedStyle !== "function") {
+          return [];
+        }
+
+        const families = new Set();
+        const elements = [rootElement, ...rootElement.querySelectorAll("*")];
+
+        elements.forEach((element) => {
+          try {
+            const computedStyles = window.getComputedStyle(element);
+            extractFontFamilyNames(computedStyles.fontFamily).forEach(
+              (family) => families.add(family),
+            );
+          } catch (error) {
+            // Ignore detached nodes or style resolution edge cases.
+          }
+        });
+
+        return Array.from(families);
+      }
+
+      async function waitForRenderedFonts(rootElement, timeoutMs = 4500) {
+        if (!document.fonts?.load || !rootElement) {
+          return;
+        }
+
+        const renderedFamilies = collectRenderedFontFamilies(rootElement);
+        if (renderedFamilies.length === 0) {
+          return;
+        }
+
+        const fontLoadPromise = Promise.allSettled(
+          renderedFamilies.map((family) =>
+            document.fonts.load(`1em "${family}"`),
+          ),
+        );
+
+        await Promise.race([
+          fontLoadPromise,
+          new Promise((resolve) => window.setTimeout(resolve, timeoutMs)),
+        ]);
+
+        await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+      }
+
+      // Render app
+      function renderApp(mainModule) {
+        try {
+          const loadedModule = require(mainModule);
+          const App = resolveRenderableModuleExport(loadedModule);
+          const rootElement = document.getElementById("root");
+
+          if (typeof App !== "function") {
+            throw new Error(
+              `Main module "${mainModule}" does not export a renderable React component`,
+            );
+          }
+
+          // Create root only once, reuse for subsequent renders (React 18 best practice)
+          if (!__reactRoot) {
+            __reactRoot = window.__reactDomClientESM.createRoot(rootElement);
+            if (DEBUG)
+              console.log(
+                "✅ React root created (will be reused for hot reloads)",
+              );
+          }
+
+          // Render app (reuses existing root)
+          __reactRoot.render(window.React.createElement(App));
+
+          if (DEBUG) console.log("✅ App rendered successfully");
+        } catch (error) {
+          console.error("❌ Render error:", error);
+          const payload = buildErrorPayload("Render Error", error, {
+            source: mainModule,
+          });
+          throw attachErrorPayload(error, payload);
+        }
+      }
+
+      // Inject CSS files into the document head
+      function injectCSS(cssContent) {
+        // Remove old custom CSS if exists
+        const oldStyle = document.getElementById("custom-styles");
+        if (oldStyle) {
+          oldStyle.remove();
+        }
+
+        // Create new style element
+        const style = document.createElement("style");
+        style.id = "custom-styles";
+        style.textContent = cssContent;
+        document.head.appendChild(style);
+        if (DEBUG) console.log("💅 CSS injected");
+      }
+
+      // Listen for messages from parent
+      window.addEventListener("message", (event) => {
+        const message = event.data;
+
+        // Handle refresh message (like Sandpack does)
+        if (message.type === "REFRESH") {
+          if (DEBUG) console.log("🔄 Received refresh message - reloading...");
+          storeRefreshPath(message.path);
+
+          let nextSandboxUrl = PREVIEW_SANDBOX_FALLBACK_URL;
+
+          if (
+            typeof message.sandboxUrl === "string" &&
+            message.sandboxUrl.trim()
+          ) {
+            nextSandboxUrl = message.sandboxUrl;
+          }
+
+          document.location.replace(nextSandboxUrl);
+          return;
+        }
+
+        if (message.type === "NAVIGATE") {
+          if (typeof message.path === "string" && message.path.trim()) {
+            applyPreviewPath(message.path, {
+              notifyParent: true,
+              dispatchPopstate: true,
+            });
+          }
+          return;
+        }
+
+        // Handle file updates
+        if (message.type === "UPDATE_MODULES") {
+          (async () => {
+            try {
+              if (DEBUG)
+                console.log("📦 Received modules update", {
+                  fileCount: Object.keys(message.modules).length,
+                  mainModule: message.mainModule,
+                });
+
+              // Save scroll position BEFORE any DOM changes (for scroll preservation)
+              const savedScrollX = window.scrollX || window.pageXOffset || 0;
+              const savedScrollY = window.scrollY || window.pageYOffset || 0;
+
+              // Clear cache
+              Object.keys(__cache).forEach((key) => delete __cache[key]);
+              window.__AURA_PREVIEW_PRECOMPILED = message.precompiled === true;
+
+              // Replace modules so deleted files stop resolving in the sandbox
+              Object.keys(__modules).forEach((path) => {
+                if (
+                  !Object.prototype.hasOwnProperty.call(message.modules, path)
+                ) {
+                  delete __modules[path];
+                }
+              });
+              Object.assign(__modules, message.modules);
+
+              if (typeof message.path === "string" && message.path.trim()) {
+                applyPreviewPath(message.path, {
+                  notifyParent: false,
+                  dispatchPopstate: false,
+                });
+              }
+
+              await syncPreviewDocumentShell(message.modules);
+
+              const bareImports = Array.isArray(message.externalImports)
+                ? message.externalImports
+                : collectBareImports(message.modules);
+              await preloadExternalModules(bareImports);
+
+              // Inject CSS files (src/index.css, etc.)
+              const cssFiles = Object.keys(message.modules).filter((path) =>
+                path.endsWith(".css"),
+              );
+              if (cssFiles.length > 0) {
+                const allCSS = cssFiles
+                  .map((path) => message.modules[path])
+                  .join("\n\n");
+                injectCSS(allCSS);
+              }
+
+              await syncPreviewFontUtilities(message.modules);
+              syncTailwindFontUtilities(message.modules);
+
+              // Render
+              renderApp(message.mainModule);
+
+              const renderedRoot =
+                document.getElementById("root") || document.body;
+              await waitForRenderedFonts(renderedRoot);
+
+              // Restore scroll position after React completes render (use requestAnimationFrame for perfect timing)
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  restorePendingRefreshPath();
+                  window.scrollTo(savedScrollX, savedScrollY);
+                  notifyParentOfLocationChange();
+                  if (DEBUG)
+                    console.log("✅ Restored scroll position:", {
+                      x: savedScrollX,
+                      y: savedScrollY,
+                    });
+                });
+              });
+
+              // Notify parent
+              window.parent.postMessage(
+                {
+                  type: "RENDER_COMPLETE",
+                  success: true,
+                },
+                "*",
+              );
+            } catch (error) {
+              console.error("❌ Module preload/render error:", error);
+              const payload =
+                getAttachedErrorPayload(error) ||
+                buildErrorPayload("Preview Error", error, {
+                  source: message.mainModule,
+                });
+              showError(
+                payload.title,
+                payload.error || "Failed to render preview",
+                payload.stack,
+                payload,
+              );
+              notifyParentOfRenderError(payload);
+            }
+          })();
+        }
+      });
+
+      // Wait for ESM dependencies to load before notifying parent
+      function waitForDependencies() {
+        return new Promise((resolve) => {
+          // Check if already loaded
+          if (window.__esmDepsReady && window.Babel) {
+            if (DEBUG) console.log("✅ All dependencies already loaded");
+            resolve();
+            return;
+          }
+
+          let attempts = 0;
+          const maxAttempts = 100; // 5 seconds max wait
+
+          const checkDependencies = () => {
+            attempts++;
+
+            // Wait for ESM deps + Babel
+            if (window.__esmDepsReady && window.Babel) {
+              if (DEBUG)
+                console.log("✅ Essential dependencies loaded", {
+                  React: !!window.__reactESM,
+                  ReactDOM: !!window.__reactDomESM,
+                  ReactDOMClient: !!window.__reactDomClientESM,
+                  LucideReact: !!window.__lucideReactESM,
+                  LucideExports: window.__lucideReactESM
+                    ? Object.keys(window.__lucideReactESM).length
+                    : 0,
+                  UnicornStudio: !!window.__unicornStudioESM,
+                  Babel: !!window.Babel,
+                });
+              resolve();
+            } else if (attempts >= maxAttempts) {
+              if (DEBUG)
+                console.warn(
+                  "⚠️ Some dependencies not loaded after timeout, proceeding anyway",
+                  {
+                    esmDepsReady: !!window.__esmDepsReady,
+                    Babel: !!window.Babel,
+                  },
+                );
+              resolve();
+            } else {
+              setTimeout(checkDependencies, 50);
+            }
+          };
+
+          checkDependencies();
+        });
+      }
+
+      // Track ready acknowledgment at global scope so event listener can access it
+      let readyAcknowledged = false;
+
+      // Stop retrying when parent sends UPDATE_MODULES
+      window.addEventListener("message", (event) => {
+        if (event.data.type === "UPDATE_MODULES") {
+          if (DEBUG)
+            console.log(
+              "✅ Parent acknowledged - stopping SANDBOX_READY retries",
+            );
+          readyAcknowledged = true;
+        }
+      });
+
+      // Notify parent that sandbox is ready (after dependencies load)
+      waitForDependencies().then(() => {
+        if (DEBUG) console.log("✅ Sandbox ready - sending SANDBOX_READY");
+        let retryCount = 0;
+        const MAX_RETRIES = 5; // Reduced from 20 to 5
+
+        const sendReadyMessage = () => {
+          if (!readyAcknowledged && retryCount < MAX_RETRIES) {
+            if (DEBUG)
+              console.log(
+                `📤 Sending SANDBOX_READY (attempt ${retryCount + 1}/${MAX_RETRIES})`,
+              );
+            window.parent.postMessage({ type: "SANDBOX_READY" }, "*");
+            retryCount++;
+
+            if (retryCount < MAX_RETRIES) {
+              setTimeout(sendReadyMessage, 100);
+            }
+          } else if (readyAcknowledged) {
+            if (DEBUG)
+              console.log("✅ SANDBOX_READY acknowledged, stopping retries");
+          }
+        };
+
+        sendReadyMessage();
+      });
+
+      // Global error handling
+      window.onerror = function (message, source, lineno, colno, error) {
+        const payload = buildErrorPayload(
+          "Runtime Error",
+          error || message,
+          {
+            source,
+            line: lineno,
+            column: colno,
+          },
+        );
+        console.error("❌ Runtime Error");
+        showError(payload.title, payload.error, payload.stack, payload);
+        notifyParentOfRenderError(payload);
+        return true;
+      };
+
+      window.onunhandledrejection = function (event) {
+        const payload = buildErrorPayload(
+          "Unhandled Promise Rejection",
+          event.reason,
+        );
+        console.error("❌ Unhandled Promise Rejection");
+        showError(payload.title, payload.error, payload.stack, payload);
+        notifyParentOfRenderError(payload);
+      };
+    </script>
+</body></html>

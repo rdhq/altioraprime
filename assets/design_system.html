@@ -1,0 +1,3710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Design System | Aura Brand System</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Stillpoint Foundation
+       ============================================================ */
+    :root {
+      /* Core Dark */
+      --bg: #0d0f10;
+      --surface: #171a1c;
+      --surface-2: #1c2122;
+      /* Text */
+      --text: #e7e3da;
+      --text-soft: #a9b1ac;
+      --muted: #7f8782;
+      /* Accents */
+      --sage: #8ea596;
+      --bronze: #a88a6d;
+      --bronze-soft: rgba(168, 138, 109, 0.18);
+      /* Borders */
+      --border-dark: rgba(231, 227, 218, 0.08);
+      /* Light mode tokens */
+      --ink: #2d2a26;
+      --ink-soft: #5f5850;
+      --paper: #efece6;
+      --paper-2: #e8e3db;
+      /* Feedback */
+      --success: #6ecf8e;
+      --warning: #e5c76b;
+      --error: #e07474;
+      --info: #7ab8e0;
+      /* Spacing scale */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-2xl: 64px;
+      --space-3xl: 96px;
+      /* Radius */
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 30px;
+      --radius-pill: 999px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168,138,109,0.08), transparent 22%),
+        radial-gradient(circle at 12% 18%, rgba(142,165,150,0.05), transparent 20%),
+        linear-gradient(180deg, #111314 0%, #0d0f10 42%, #0b0c0d 100%);
+      color: var(--text-soft);
+      font-family: 'Onest', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--bronze);
+      color: var(--bg);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .font-head { font-family: 'Instrument Sans', sans-serif; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* ============================================================
+       LAYOUT SHELL
+       ============================================================ */
+    .ds-shell {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .ds-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      padding: 80px 60px;
+    }
+
+    .ds-frame--dark {
+      background: linear-gradient(180deg, rgba(23,26,28,0.92), rgba(14,16,17,0.98));
+      border: 1px solid var(--border-dark);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.02),
+        0 30px 90px rgba(0,0,0,0.24);
+    }
+
+    .ds-frame--light {
+      background: linear-gradient(180deg, #efece6, #e8e3db);
+      border: 1px solid rgba(45,42,38,0.08);
+      color: var(--ink);
+    }
+
+    .ds-section-gap { margin-top: 24px; }
+
+    /* ============================================================
+       ANIMATED BACKGROUNDS
+       ============================================================ */
+
+    /* Floating particles */
+    .bg-particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-particles .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--bronze);
+      opacity: 0;
+      animation: particleFloat linear infinite;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0);
+      }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% {
+        opacity: 0;
+        transform: translateY(-100vh) translateX(40px);
+      }
+    }
+
+    /* Grid pattern overlay */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(circle at center, black 24%, transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at center, black 24%, transparent 88%);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Radial glow orb */
+    .bg-glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-orb--bronze {
+      background: var(--bronze);
+      opacity: 0.07;
+      animation: glowPulse 8s ease-in-out infinite alternate;
+    }
+
+    .bg-glow-orb--sage {
+      background: var(--sage);
+      opacity: 0.05;
+      animation: glowPulse 12s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 0.04; transform: scale(1); }
+      100% { opacity: 0.09; transform: scale(1.15); }
+    }
+
+    /* Animated gradient mesh */
+    .bg-mesh {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(168,138,109,0.06), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(142,165,150,0.04), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(168,138,109,0.03), transparent 60%);
+      animation: meshShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshShift {
+      0% {
+        background:
+          radial-gradient(circle at 20% 80%, rgba(168,138,109,0.06), transparent 40%),
+          radial-gradient(circle at 80% 20%, rgba(142,165,150,0.04), transparent 40%),
+          radial-gradient(circle at 50% 50%, rgba(168,138,109,0.03), transparent 60%);
+      }
+      50% {
+        background:
+          radial-gradient(circle at 60% 30%, rgba(168,138,109,0.06), transparent 40%),
+          radial-gradient(circle at 30% 70%, rgba(142,165,150,0.04), transparent 40%),
+          radial-gradient(circle at 70% 60%, rgba(168,138,109,0.03), transparent 60%);
+      }
+      100% {
+        background:
+          radial-gradient(circle at 40% 50%, rgba(168,138,109,0.06), transparent 40%),
+          radial-gradient(circle at 70% 40%, rgba(142,165,150,0.04), transparent 40%),
+          radial-gradient(circle at 30% 30%, rgba(168,138,109,0.03), transparent 60%);
+      }
+    }
+
+    /* Noise texture overlay */
+    .bg-noise {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ============================================================
+       KEYFRAME ANIMATIONS
+       ============================================================ */
+    @keyframes sonar {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(1.5rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { border-color: rgba(168,138,109,0.12); }
+      50% { border-color: rgba(168,138,109,0.36); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes rotate360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.05); opacity: 0.7; }
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ============================================================
+       REVEAL ANIMATION SYSTEM (Stillpoint)
+       ============================================================ */
+
+    /* Word-by-word reveal */
+    .reveal-trigger .reveal-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-trigger.is-revealed .reveal-word {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Line reveal */
+    .reveal-trigger .reveal-line {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-trigger.is-revealed .reveal-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Paragraph reveal */
+    .reveal-para {
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-para.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Fade reveal */
+    .reveal-fade {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-fade.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Image reveal */
+    .reveal-img {
+      opacity: 0;
+      transform: scale(1.05);
+      transition:
+        opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-img.is-revealed {
+      opacity: 1;
+      transform: scale(1.01);
+    }
+
+    /* Sequential card reveal */
+    .reveal-seq {
+      opacity: 0;
+      transform: translateY(34px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-seq.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scale reveal */
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition:
+        opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-scale.is-revealed {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Editorial eyebrow with blur */
+    .editorial-eyebrow.reveal-fade {
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(4px);
+      transition:
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-eyebrow.reveal-fade.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* ============================================================
+       NAVIGATION (Glass Pill — Stillpoint)
+       ============================================================ */
+    .nav-container {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: calc(100% - 48px);
+      max-width: 900px;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(231,227,218,0.12);
+      background: rgba(24,22,20,0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(231,227,218,0.03);
+      transition: background 300ms ease, border-color 300ms ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(24,22,20,0.28);
+      border-color: rgba(231,227,218,0.16);
+    }
+
+    .nav-logo {
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: 0.02em;
+      transition: color 180ms ease;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--bronze);
+      transition: width 300ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-book-btn {
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(168,138,109,0.96), rgba(139,113,88,0.96));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: none;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.12),
+        0 4px 12px rgba(0,0,0,0.18);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .nav-book-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        0 8px 24px rgba(0,0,0,0.24);
+    }
+
+    /* ============================================================
+       SECTION 1 — HERO
+       ============================================================ */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 60px 80px;
+      overflow: hidden;
+    }
+
+    /* Hero image bg with slow breathing */
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')
+        center/cover no-repeat;
+      opacity: 0.25;
+      animation: breathe 20s ease-in-out infinite;
+    }
+
+    .hero-bg-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          rgba(13,15,16,0.7) 0%,
+          rgba(13,15,16,0.3) 40%,
+          rgba(13,15,16,0.6) 70%,
+          rgba(13,15,16,0.95) 100%),
+        radial-gradient(circle at 50% 30%, rgba(168,138,109,0.12), transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+    }
+
+    /* Eyebrow badge */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(168,138,109,0.10);
+      border: 1px solid rgba(168,138,109,0.20);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 32px;
+      backdrop-filter: blur(4px);
+    }
+
+    .eyebrow-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bronze);
+      box-shadow: 0 0 0 7px rgba(168,138,109,0.08);
+    }
+
+    .sonar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--bronze);
+      animation: sonar 2s cubic-bezier(0,0,0.2,1) infinite;
+      pointer-events: none;
+    }
+
+    /* Giant watermark text */
+    .hero-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(10rem, 25vw, 22rem);
+      font-weight: 300;
+      color: var(--bronze);
+      opacity: 0.025;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--bronze), #d4b896, var(--sage));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-color: transparent;
+      background-clip: text;
+      color: transparent;
+      animation: gradientFlow 6s ease infinite;
+    }
+
+    /* Animated gradient divider */
+    .hero-divider {
+      width: 170px;
+      height: 1px;
+      margin: 28px auto;
+      background: linear-gradient(90deg,
+        rgba(168,138,109,0),
+        rgba(168,138,109,0.74),
+        rgba(168,138,109,0));
+      position: relative;
+    }
+
+    .hero-divider::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--bronze);
+      border-radius: 2px;
+      filter: blur(1px);
+      animation: shimmerLine 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmerLine {
+      0% { left: -40px; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { left: calc(100% + 40px); opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-soft);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Hero stats marquee */
+    .hero-stats-marquee {
+      position: relative;
+      z-index: 3;
+      background: rgba(45,42,38,0.06);
+      border-bottom: 1px solid rgba(45,42,38,0.08);
+      overflow: hidden;
+      padding: 16px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--bronze);
+      flex-shrink: 0;
+    }
+
+    .marquee-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+
+    /* Primary button — bronze gradient */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(168,138,109,0.96), rgba(139,113,88,0.96));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: none;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.12),
+        0 8px 20px rgba(0,0,0,0.18);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transition: left 600ms ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        0 12px 32px rgba(0,0,0,0.28),
+        0 0 40px rgba(168,138,109,0.15);
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Secondary button — ghost outline */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(231,227,218,0.18);
+      cursor: pointer;
+      transition: all 220ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(231,227,218,0.06);
+      border-color: rgba(231,227,218,0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    /* Tertiary / text button */
+    .btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+      background: none;
+      border: none;
+      color: var(--bronze);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: gap 220ms ease, color 180ms ease;
+    }
+
+    .btn-text:hover {
+      gap: 10px;
+      color: var(--text);
+    }
+
+    /* Icon button */
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(231,227,218,0.12);
+      background: rgba(231,227,218,0.04);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 220ms ease;
+    }
+
+    .btn-icon:hover {
+      background: rgba(168,138,109,0.12);
+      border-color: rgba(168,138,109,0.28);
+      color: var(--text);
+      transform: scale(1.05);
+    }
+
+    /* Light mode buttons */
+    .btn-primary--light {
+      background: linear-gradient(180deg, var(--ink), #1e1b18);
+      color: var(--paper);
+    }
+
+    .btn-primary--light:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        0 12px 32px rgba(45,42,38,0.24);
+    }
+
+    .btn-secondary--light {
+      border-color: rgba(45,42,38,0.18);
+      color: var(--ink);
+    }
+
+    .btn-secondary--light:hover {
+      background: rgba(45,42,38,0.06);
+      border-color: rgba(45,42,38,0.28);
+    }
+
+    /* Disabled state */
+    .btn-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       SECTION HEADERS
+       ============================================================ */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow .eyebrow-line {
+      width: 24px;
+      height: 1px;
+      background: var(--bronze);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-title--light {
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-soft);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    .section-desc--light {
+      color: var(--ink-soft);
+    }
+
+    /* ============================================================
+       SECTION 2 — TYPOGRAPHY SHOWCASE
+       ============================================================ */
+    .type-specimen {
+      margin-bottom: 48px;
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 32px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-dark);
+      transition: background 300ms ease;
+    }
+
+    .type-row:hover {
+      background: rgba(168,138,109,0.04);
+    }
+
+    .type-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      width: 120px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .type-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-left: auto;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .type-sample { flex: 1; }
+
+    .type-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .type-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .type-h3 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.005em;
+      color: var(--text);
+    }
+    .type-h4 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .type-h5 {
+      font-family: 'Onest', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .type-h6 {
+      font-family: 'Onest', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+    .type-body-lg {
+      font-family: 'Onest', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-soft);
+    }
+    .type-body {
+      font-family: 'Onest', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+    .type-body-sm {
+      font-family: 'Onest', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .type-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       SECTION 3 — COLOR SYSTEM
+       ============================================================ */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .color-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      transition: transform 400ms ease, box-shadow 400ms ease;
+    }
+
+    .color-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+    }
+
+    .color-swatch {
+      height: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .color-swatch::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+    }
+
+    .color-info {
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .color-name {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .color-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .color-role {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(168,138,109,0.10);
+      color: var(--bronze);
+    }
+
+    /* Gradient display row */
+    .gradient-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .gradient-card {
+      height: 80px;
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      transition: transform 300ms ease;
+    }
+
+    .gradient-card:hover {
+      transform: scale(1.02);
+    }
+
+    .gradient-label {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: rgba(255,255,255,0.6);
+      background: rgba(0,0,0,0.4);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ============================================================
+       SECTION 4 — UI COMPONENTS
+       ============================================================ */
+
+    /* --- Cards --- */
+    .demo-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark);
+      background: linear-gradient(180deg, rgba(28,33,34,0.9), rgba(23,26,28,0.95));
+      padding: 28px;
+      transition: transform 400ms ease, border-color 400ms ease, box-shadow 400ms ease;
+      overflow: hidden;
+    }
+
+    .demo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255,255,255,0.08), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(168,138,109,0.20);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .demo-card:hover::before {
+      opacity: 1;
+    }
+
+    .demo-card-image {
+      width: 100%;
+      height: 180px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      margin-bottom: 20px;
+      transition: transform 700ms ease;
+    }
+
+    .demo-card:hover .demo-card-image {
+      transform: scale(1.04);
+    }
+
+    .demo-card-title {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .demo-card-text {
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* Card light variant */
+    .demo-card--light {
+      background: linear-gradient(180deg, #f2eee8, #ece8e1);
+      border-color: rgba(45,42,38,0.08);
+    }
+
+    .demo-card--light .demo-card-title { color: var(--ink); }
+    .demo-card--light .demo-card-text { color: var(--ink-soft); }
+
+    /* Feature card with icon */
+    .feature-card {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark);
+      background: var(--surface);
+      transition: all 400ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(168,138,109,0.16);
+      transform: translateY(-2px);
+    }
+
+    .feature-card:hover::after {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(168,138,109,0.10);
+      color: var(--bronze);
+      margin-bottom: 20px;
+      transition: background 300ms ease, transform 300ms ease;
+    }
+
+    .feature-card:hover .feature-icon {
+      background: rgba(168,138,109,0.18);
+      transform: scale(1.05);
+    }
+
+    /* --- Inputs --- */
+    .input-group { margin-bottom: 20px; }
+
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background: rgba(231,227,218,0.04);
+      color: var(--text);
+      font-family: 'Onest', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+    }
+
+    .input-field::placeholder {
+      color: var(--muted);
+    }
+
+    .input-field:focus {
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 3px rgba(168,138,109,0.12), 0 0 20px rgba(168,138,109,0.06);
+      background: rgba(231,227,218,0.06);
+    }
+
+    .input-field--light {
+      border-color: rgba(45,42,38,0.12);
+      background: rgba(255,255,255,0.6);
+      color: var(--ink);
+    }
+
+    .input-field--light:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(45,42,38,0.08);
+    }
+
+    textarea.input-field {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* --- Badges --- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge--bronze {
+      background: rgba(168,138,109,0.14);
+      color: var(--bronze);
+      border: 1px solid rgba(168,138,109,0.20);
+    }
+
+    .badge--sage {
+      background: rgba(142,165,150,0.12);
+      color: var(--sage);
+      border: 1px solid rgba(142,165,150,0.18);
+    }
+
+    .badge--success {
+      background: rgba(110,207,142,0.12);
+      color: var(--success);
+      border: 1px solid rgba(110,207,142,0.18);
+    }
+
+    .badge--warning {
+      background: rgba(229,199,107,0.12);
+      color: var(--warning);
+      border: 1px solid rgba(229,199,107,0.18);
+    }
+
+    .badge--error {
+      background: rgba(224,116,116,0.12);
+      color: var(--error);
+      border: 1px solid rgba(224,116,116,0.18);
+    }
+
+    .badge--info {
+      background: rgba(122,184,224,0.12);
+      color: var(--info);
+      border: 1px solid rgba(122,184,224,0.18);
+    }
+
+    /* Badge with pulse dot */
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: badgePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* --- Tooltips --- */
+    .tooltip-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--ink);
+    }
+
+    .tooltip-wrapper:hover .tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* --- Modal --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease;
+    }
+
+    .modal-overlay.is-active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      width: 90%;
+      max-width: 520px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-dark);
+      background: var(--surface);
+      padding: 40px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 400ms cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .modal-overlay.is-active .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      background: transparent;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(224,116,116,0.12);
+      border-color: rgba(224,116,116,0.24);
+      color: var(--error);
+    }
+
+    /* --- FAQ Accordion --- */
+    .faq-item {
+      border-bottom: 1px solid var(--border-dark);
+      transition: background 200ms ease;
+    }
+
+    .faq-item:hover {
+      background: rgba(168,138,109,0.03);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 200ms ease;
+    }
+
+    .faq-question:hover {
+      color: var(--bronze);
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text-soft);
+      transition: transform 300ms ease, background 300ms ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(168,138,109,0.12);
+      color: var(--bronze);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 400ms cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .faq-answer-inner {
+      padding: 0 0 22px;
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       SECTION 5 — ICONS
+       ============================================================ */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 12px;
+    }
+
+    .icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background: rgba(231,227,218,0.02);
+      transition: all 300ms ease;
+      cursor: default;
+    }
+
+    .icon-cell:hover {
+      border-color: rgba(168,138,109,0.24);
+      background: rgba(168,138,109,0.06);
+      transform: translateY(-2px);
+    }
+
+    .icon-cell iconify-icon {
+      font-size: 24px;
+      color: var(--text-soft);
+      transition: color 300ms ease, transform 300ms ease;
+    }
+
+    .icon-cell:hover iconify-icon {
+      color: var(--bronze);
+      transform: scale(1.15);
+    }
+
+    .icon-cell-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       SECTION 6 — ANIMATIONS SHOWCASE
+       ============================================================ */
+    .anim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .anim-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark);
+      background: var(--surface);
+      padding: 32px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .anim-card-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 20px;
+    }
+
+    .anim-preview {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(168,138,109,0.14);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .anim-preview-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bronze);
+    }
+
+    /* Individual animation demos */
+    .anim-card:nth-child(1) .anim-preview-dot { animation: float 3s ease-in-out infinite; }
+    .anim-card:nth-child(2) .anim-preview-dot { animation: sonar 2s cubic-bezier(0,0,0.2,1) infinite; border: 1px solid var(--bronze); background: transparent; width: 24px; height: 24px; }
+    .anim-card:nth-child(3) .anim-preview { animation: breathe 4s ease-in-out infinite; }
+    .anim-card:nth-child(4) .anim-preview-dot { animation: rotate360 3s linear infinite; border-radius: 4px; }
+    .anim-card:nth-child(5) .anim-preview { background: linear-gradient(90deg, var(--bronze), var(--sage), var(--bronze)); background-size: 200% 100%; animation: shimmer 2s linear infinite; }
+    .anim-card:nth-child(6) .anim-preview { animation: borderGlow 3s ease-in-out infinite; border: 2px solid var(--border-dark); }
+
+    .anim-card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       FLASHLIGHT EFFECT (from Stillpoint)
+       ============================================================ */
+    .flashlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(500px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255,255,255,0.18), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flashlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(380px circle at var(--mouse-x) var(--mouse-y),
+        rgba(168,138,109,0.26), transparent 42%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flashlight-card:hover::before,
+    .flashlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-8 { gap: 8px; }
+    .gap-12 { gap: 12px; }
+    .gap-16 { gap: 16px; }
+    .gap-20 { gap: 20px; }
+    .gap-24 { gap: 24px; }
+    .gap-32 { gap: 32px; }
+    .gap-40 { gap: 40px; }
+    .text-center { text-align: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+    .mt-48 { margin-top: 48px; }
+    .mt-64 { margin-top: 64px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+    .mb-32 { margin-bottom: 32px; }
+    .mb-48 { margin-bottom: 48px; }
+    .relative { position: relative; }
+    .z-2 { position: relative; z-index: 2; }
+    .w-full { width: 100%; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .ds-frame { padding: 60px 40px; }
+      .hero-section { padding: 100px 40px 80px; }
+    }
+    @media (max-width: 768px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .ds-frame { padding: 48px 24px; }
+      .hero-section { padding: 100px 24px 80px; }
+      .nav-links { display: none; }
+      .type-meta { display: none; }
+      .type-label { width: 80px; font-size: 9px; }
+      .hero-title { font-size: 2.5rem; }
+    }
+
+    /* ============================================================
+       SCROLLBAR
+       ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(168,138,109,0.24);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(168,138,109,0.4); }
+
+    /* ============================================================
+       STILLPOINT — HERO BOTTOM PAPER & METHOD LAYOUT
+       ============================================================ */
+    .bottom-paper {
+      position: relative;
+      z-index: 4;
+      background: linear-gradient(180deg, var(--paper), var(--paper-2));
+      padding: 42px 40px 52px;
+      color: var(--ink);
+    }
+    .section-kicker {
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 16px;
+    }
+    .section-title-split {
+      font-size: clamp(2rem, 3.7vw, 3.5rem);
+      line-height: 0.96;
+      margin: 0;
+      letter-spacing: -0.06em;
+      color: var(--ink);
+    }
+    .section-title-split .reveal-line {
+      display: block;
+    }
+    .section-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--ink-soft);
+      max-width: 620px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .cta-row .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: none;
+    }
+    .cta-row .btn-primary::before { display: none; }
+    .cta-row .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .cta-row .btn-secondary {
+      border: 1px solid rgba(45,42,38,0.12);
+      color: var(--ink);
+      background: rgba(255,255,255,0.36);
+    }
+    .cta-row .btn-secondary:hover {
+      border-color: rgba(168,138,109,0.28);
+      background: rgba(255,255,255,0.50);
+    }
+    .method-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .method-left, .method-right { min-width: 0; }
+    .method-right {
+      display: flex;
+      flex-direction: column;
+    }
+    .method-right-text { margin-bottom: 28px; }
+    .method-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .method-card {
+      position: relative;
+      min-height: 460px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #d8d3cb;
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    .method-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255,255,255,0.22), transparent 40%);
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .method-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mouse-x) var(--mouse-y),
+        rgba(168,138,109,0.26), transparent 42%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .method-card:hover::before,
+    .method-card:hover::after { opacity: 1; }
+    .method-card:hover { transform: translateY(-4px); }
+    .method-card-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+      filter: saturate(0.82) brightness(0.96);
+    }
+    .method-card:hover .method-card-image { transform: scale(1.06); }
+    .method-card-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.08) 52%, rgba(13,15,16,0.68) 100%);
+      pointer-events: none;
+    }
+    .method-card-content {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 4;
+      padding: 22px 22px 20px;
+    }
+    .method-card.reveal-seq {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.95s cubic-bezier(0.16,1,0.3,1), transform 0.95s cubic-bezier(0.16,1,0.3,1);
+    }
+    .method-card.reveal-seq.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .icon-pulse {
+      position: relative;
+      display: inline-flex;
+      color: var(--bronze);
+    }
+
+    /* ============================================================
+       STILLPOINT — RITUAL PANELS (4-column interactive)
+       ============================================================ */
+    .ritual-panels-section { position: relative; }
+    .ritual-panels-shell {
+      max-width: 1500px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+    .ritual-panels-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(231,227,218,0.08);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top center, rgba(168,138,109,0.08), transparent 18%),
+        linear-gradient(180deg, rgba(23,26,28,0.94), rgba(14,16,17,0.98));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.02),
+        0 30px 90px rgba(0,0,0,0.20);
+    }
+    .ritual-panels-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.015), transparent 16%, transparent 84%, rgba(255,255,255,0.015)),
+        radial-gradient(circle at 18% 14%, rgba(142,165,150,0.04), transparent 18%);
+    }
+    .ritual-panels-header {
+      position: relative;
+      z-index: 2;
+      padding: 84px 34px 34px;
+    }
+    .ritual-panels-header-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+    .ritual-panels-header > .ritual-panels-header-grid > div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ritual-panels-kicker {
+      margin: 0 0 16px;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .ritual-panels-title {
+      margin: 0;
+      font-size: clamp(2.3rem, 4.4vw, 4.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.065em;
+      color: var(--text);
+    }
+    .ritual-panels-title .reveal-line { display: block; }
+    .ritual-panels-text {
+      margin: 0;
+      max-width: 760px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: rgba(231,227,218,0.80);
+    }
+    .ritual-panels-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      min-height: 640px;
+    }
+    .ritual-panel {
+      position: relative;
+      overflow: hidden;
+      min-height: 640px;
+      background: #1a1d1f;
+      border-left: 1px solid rgba(231,227,218,0.06);
+      cursor: pointer;
+    }
+    .ritual-panel:first-child { border-left: none; }
+    .ritual-panel-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms ease, filter 700ms ease;
+    }
+    .ritual-panel:hover .ritual-panel-image {
+      transform: scale(1.04);
+      filter: saturate(0.76) brightness(0.78);
+    }
+    .ritual-panel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13,15,16,0.08) 0%, rgba(13,15,16,0.12) 28%, rgba(13,15,16,0.78) 100%);
+      pointer-events: none;
+    }
+    .ritual-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(13,15,16,0.04) 0%, rgba(13,15,16,0.18) 100%);
+      opacity: 0;
+      transition: opacity 400ms ease;
+      pointer-events: none;
+    }
+    .ritual-panel:hover::after { opacity: 1; }
+    .ritual-panel-base {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 3;
+      padding: 28px 22px 24px;
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+    .ritual-panel:hover .ritual-panel-base {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    .ritual-panel-index {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 11px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: rgba(231,227,218,0.62);
+    }
+    .ritual-panel-title {
+      margin: 0;
+      font-size: clamp(2.2rem, 3vw, 3.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      color: var(--text);
+    }
+    .ritual-panel-detail {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 78%;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 22px 24px;
+      background: linear-gradient(180deg,
+        rgba(231,227,218,0.10) 0%,
+        rgba(231,227,218,0.08) 18%,
+        rgba(35,39,40,0.56) 55%,
+        rgba(27,31,33,0.82) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-left: 1px solid rgba(231,227,218,0.10);
+      box-shadow: inset 1px 0 0 rgba(255,255,255,0.03);
+      opacity: 0;
+      transform: translateX(100%);
+      transition: opacity 400ms ease, transform 520ms cubic-bezier(0.16,1,0.3,1);
+    }
+    .ritual-panel:hover .ritual-panel-detail {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .ritual-panel-line {
+      width: 0;
+      height: 1px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, rgba(168,138,109,0.88), rgba(231,227,218,0.34));
+      transition: width 500ms ease 120ms;
+    }
+    .ritual-panel:hover .ritual-panel-line { width: 100%; }
+    .ritual-panel-detail-title {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: var(--text);
+    }
+    .ritual-panel-detail-text {
+      margin: 14px 0 0;
+      max-width: 28ch;
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(231,227,218,0.82);
+    }
+    .ritual-panel-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .ritual-panel-tags span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(231,227,218,0.10);
+      background: rgba(231,227,218,0.04);
+      font-size: 11px;
+      color: rgba(231,227,218,0.76);
+    }
+
+    /* ============================================================
+       STILLPOINT — STUDIO EXPERIENCE (Light section)
+       ============================================================ */
+    .studio-section { position: relative; }
+    .studio-shell {
+      max-width: 1500px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+    .studio-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(45,42,38,0.08);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top center, rgba(168,138,109,0.07), transparent 20%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.34),
+        0 24px 60px rgba(0,0,0,0.08);
+    }
+    .studio-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.22), transparent 14%, transparent 86%, rgba(0,0,0,0.02)),
+        radial-gradient(circle at 18% 14%, rgba(142,165,150,0.04), transparent 18%);
+    }
+    .studio-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
+      align-items: stretch;
+      padding: 88px 34px;
+    }
+    .studio-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .studio-kicker {
+      margin: 0 0 16px;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .studio-title {
+      margin: 0;
+      max-width: 12ch;
+      font-size: clamp(2.3rem, 4vw, 4.3rem);
+      line-height: 0.94;
+      letter-spacing: -0.065em;
+      color: var(--ink);
+    }
+    .studio-title .reveal-line { display: block; }
+    .studio-text {
+      margin: 28px 0 0;
+      max-width: 500px;
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--ink-soft);
+    }
+    .studio-note {
+      margin-top: 28px;
+      max-width: 500px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(168,138,109,0.24);
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(118,100,84,0.88);
+    }
+    .studio-points {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 40px;
+    }
+    .studio-point {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding-top: 18px;
+      border-top: 1px solid rgba(45,42,38,0.08);
+    }
+    .studio-point:first-child { padding-top: 0; border-top: none; }
+    .studio-point-index {
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      padding-top: 5px;
+    }
+    .studio-point-text {
+      font-size: 15px;
+      line-height: 1.82;
+      color: var(--ink-soft);
+      max-width: 44ch;
+    }
+    .studio-media {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 18px;
+    }
+    .studio-main-card {
+      position: relative;
+      min-height: 540px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #ddd7cf;
+      border: 1px solid rgba(45,42,38,0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .studio-main-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .studio-main-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.00) 28%, rgba(45,42,38,0.12) 100%),
+        linear-gradient(0deg, rgba(45,42,38,0.18) 0%, rgba(45,42,38,0.00) 30%);
+      pointer-events: none;
+    }
+    .studio-main-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(160deg,
+        rgba(168,138,109,0.24), transparent 40%, transparent 60%, rgba(142,165,150,0.10));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .studio-main-label {
+      position: absolute;
+      left: 18px; bottom: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(239,236,230,0.62);
+      color: var(--ink);
+      border: 1px solid rgba(45,42,38,0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .studio-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 18px;
+    }
+    .studio-subcard {
+      position: relative;
+      min-height: 210px;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 22px 20px 20px;
+      border: 1px solid rgba(45,42,38,0.08);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.46), rgba(255,255,255,0.22)),
+        rgba(245,240,235,0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        0 8px 24px rgba(0,0,0,0.03);
+    }
+    .studio-subcard-eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .studio-subcard-title {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .studio-subcard-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      max-width: 28ch;
+    }
+
+    /* Responsive for new sections */
+    @media (max-width: 1080px) {
+      .method-layout { grid-template-columns: 1fr; gap: 34px; }
+      .studio-grid { grid-template-columns: 1fr; gap: 34px; }
+      .studio-title { max-width: none; }
+      .ritual-panels-grid { grid-template-columns: repeat(2, 1fr); min-height: 400px; }
+      .ritual-panel { min-height: 400px; }
+    }
+    @media (max-width: 640px) {
+      .ritual-panels-grid { grid-template-columns: 1fr; min-height: 320px; }
+      .ritual-panel { min-height: 320px; }
+      .method-cards-grid { grid-template-columns: 1fr; }
+      .studio-subgrid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="nav-container">
+    <div class="nav-pill">
+      <a href="#" class="nav-logo">AURA</a>
+      <ul class="nav-links">
+        <li><a href="#typography" class="nav-link">Typography</a></li>
+        <li><a href="#colors" class="nav-link">Colors</a></li>
+        <li><a href="#components" class="nav-link">Components</a></li>
+        <li><a href="#icons" class="nav-link">Icons</a></li>
+        <li><a href="#animations" class="nav-link">Motion</a></li>
+      </ul>
+      <button class="nav-book-btn">
+        Explore System
+        <iconify-icon icon="solar:arrow-right-up-linear" width="14"></iconify-icon>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+       ============================================================ -->
+  <section class="ds-shell">
+    <div class="hero-section ds-frame ds-frame--dark">
+
+      <!-- Background layers -->
+      <div class="hero-bg-image"></div>
+      <div class="bg-grid"></div>
+      <div class="bg-mesh"></div>
+      <div class="bg-noise"></div>
+
+      <!-- Floating glow orbs -->
+      <div class="bg-glow-orb bg-glow-orb--bronze" style="width: 500px; height: 500px; top: -10%; right: -5%;"></div>
+      <div class="bg-glow-orb bg-glow-orb--sage" style="width: 400px; height: 400px; bottom: 10%; left: -8%;"></div>
+
+      <!-- Particles -->
+      <div class="bg-particles" id="heroParticles"></div>
+
+      <!-- Giant watermark -->
+      <div class="hero-watermark">Design</div>
+
+      <!-- Content -->
+      <div class="hero-content reveal-trigger" id="heroReveal">
+
+        <div class="hero-eyebrow reveal-fade" style="transition-delay: 0.1s;">
+          <span class="eyebrow-dot">
+            <span class="sonar-ring"></span>
+          </span>
+          Design System v2.0
+        </div>
+
+        <h1 class="hero-title">
+          <span class="reveal-word" style="transition-delay: 0.2s;">Crafted</span>
+          <span class="reveal-word" style="transition-delay: 0.3s;">with</span>
+          <span class="reveal-word" style="transition-delay: 0.4s;"><em>intention</em></span>
+          <br/>
+          <span class="reveal-word" style="transition-delay: 0.5s;">built</span>
+          <span class="reveal-word" style="transition-delay: 0.6s;">for</span>
+          <span class="reveal-word" style="transition-delay: 0.7s;"><em>elegance</em></span>
+        </h1>
+
+        <div class="hero-divider reveal-fade" style="transition-delay: 0.8s;"></div>
+
+        <p class="hero-subtitle reveal-para" style="transition-delay: 0.9s;">
+          A comprehensive design language merging stillness and motion.
+          Every token, component, and animation crafted to evoke quiet luxury.
+        </p>
+
+        <div class="hero-cta-row reveal-fade" style="transition-delay: 1.1s; margin-bottom: 20px;">
+          <button class="btn-primary">
+            Get Started
+            <iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon>
+          </button>
+          <button class="btn-secondary">
+            View on GitHub
+            <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STILLPOINT METHOD — Light Section
+       ============================================================ -->
+  <section class="ds-shell ds-section-gap">
+    <div class="ds-frame ds-frame--light" style="padding: 0; overflow: hidden;">
+
+      <!-- Stats marquee at top -->
+      <div class="hero-stats-marquee">
+        <div class="marquee-track">
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">4</span> Font Families</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">24</span> Color Tokens</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">12</span> Components</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">16</span> Animations</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">40+</span> Icons</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">AA</span> Contrast</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">4</span> Font Families</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">24</span> Color Tokens</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">12</span> Components</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">16</span> Animations</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">40+</span> Icons</span>
+          <span class="marquee-item"><span class="marquee-dot"></span><span class="marquee-number">AA</span> Contrast</span>
+        </div>
+      </div>
+
+      <!-- Method content -->
+      <div class="bottom-paper">
+        <div class="method-layout">
+          <div class="method-left">
+            <p class="section-kicker">The Stillpoint method</p>
+            <h2 class="section-title-split font-head reveal-trigger">
+              <span class="reveal-line" style="transition-delay: 0.1s;">The science of recovery,</span>
+              <span class="reveal-line" style="transition-delay: 0.3s;">translated into a</span>
+              <span class="reveal-line" style="transition-delay: 0.5s;">premium ritual.</span>
+            </h2>
+            <div class="mt-8">
+              <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-soft); opacity: 0.6; margin-bottom: 16px;">( Approach )</p>
+              <p class="section-text reveal-para" style="transition-delay: 0.4s; max-width: 520px;">
+                Recovery is treated as a designed experience, not an afterthought. Each element supports better movement, deeper exhale, and a more restorative transition back into daily life and training.
+              </p>
+              <div class="cta-row reveal-fade" style="transition-delay: 0.6s; margin-top: 32px;">
+                <a class="btn-primary" href="#">
+                  Explore Therapies
+                  <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+                </a>
+                <a class="btn-secondary" href="#">View Membership</a>
+              </div>
+              <div class="icon-pulse" style="margin-top: 24px;">
+                <iconify-icon style="font-size: 30px;" icon="solar:asterisk-bold-duotone"></iconify-icon>
+                <div class="sonar-ring"></div>
+              </div>
+            </div>
+          </div>
+          <div class="method-right">
+            <p class="section-text method-right-text reveal-para" style="transition-delay: 0.2s; max-width: 620px;">
+              Every session is structured around restoration, mobility, and nervous system downshift. Contrast, guided movement, and breath are brought together to create a recovery rhythm that feels calm, elevated, and repeatable.
+            </p>
+            <div class="method-cards-grid">
+              <article class="method-card group cursor-pointer reveal-seq" style="transition-delay: 0.72s;">
+                <img alt="Contrast recovery room" class="method-card-image reveal-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"/>
+                <div class="method-card-overlay"></div>
+                <div class="method-card-content">
+                  <div style="display: flex; align-items: flex-end; justify-content: space-between; font-size: 14px; color: var(--paper);">
+                    <div>
+                      <span style="display: block; margin-bottom: 4px; font-size: 12px; opacity: 0.6;">01</span>
+                      <p style="font-weight: 500; letter-spacing: -0.02em;">Contrast Suite</p>
+                    </div>
+                    <span style="opacity: 0.7;">Heat / Cold</span>
+                  </div>
+                </div>
+              </article>
+              <article class="method-card group cursor-pointer reveal-seq" style="transition-delay: 0.94s;">
+                <img alt="Mobility and breath area" class="method-card-image reveal-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"/>
+                <div class="method-card-overlay"></div>
+                <div class="method-card-content">
+                  <div style="display: flex; align-items: flex-end; justify-content: space-between; font-size: 14px; color: var(--paper);">
+                    <div>
+                      <span style="display: block; margin-bottom: 4px; font-size: 12px; opacity: 0.6;">02</span>
+                      <p style="font-weight: 500; letter-spacing: -0.02em;">Mobility Ritual</p>
+                    </div>
+                    <span style="opacity: 0.7;">Breath / Restore</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       RITUAL PANELS — 4-Column Interactive (Stillpoint)
+       ============================================================ -->
+  <section class="ritual-panels-section" id="experiences">
+    <div class="ritual-panels-shell">
+      <div class="ritual-panels-frame">
+        <div class="ritual-panels-header">
+          <div class="ritual-panels-header-grid">
+            <div>
+              <p class="ritual-panels-kicker reveal-fade editorial-eyebrow" style="transition-delay: 0s">
+                Guided recovery experiences
+              </p>
+              <h2 class="ritual-panels-title font-head reveal-trigger">
+                <span class="reveal-line" style="transition-delay: 0.1s">Recovery experiences</span>
+                <span class="reveal-line" style="transition-delay: 0.24s">designed to be felt,</span>
+                <span class="reveal-line" style="transition-delay: 0.38s">not just listed.</span>
+              </h2>
+            </div>
+            <div>
+              <p class="ritual-panels-text reveal-para editorial-para" style="transition-delay: 0.55s">
+                Each ritual at Stillpoint is structured to restore capacity, regulate stress, and support the body through calm, repeatable recovery. Explore the four core experiences below.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="ritual-panels-grid">
+          <!-- PANEL 01 -->
+          <article class="ritual-panel group reveal-fade editorial-panel" style="transition-delay: 0.7s">
+            <img alt="Contrast Suite" class="ritual-panel-image" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"/>
+            <div class="ritual-panel-overlay"></div>
+            <div class="ritual-panel-base">
+              <span class="ritual-panel-index">Ritual 01</span>
+              <h3 class="ritual-panel-title font-head">Contrast</h3>
+            </div>
+            <div class="ritual-panel-detail">
+              <div class="ritual-panel-line"></div>
+              <p class="ritual-panel-detail-title font-head">Contrast Suite</p>
+              <p class="ritual-panel-detail-text">
+                Alternating heat and cold exposure designed to increase circulation, reduce residual fatigue, and help the body return to a more alert, restored state.
+              </p>
+              <div class="ritual-panel-tags">
+                <span>Cold Plunge</span>
+                <span>Infrared Heat</span>
+                <span>Recovery Reset</span>
+              </div>
+            </div>
+          </article>
+          <!-- PANEL 02 -->
+          <article class="ritual-panel group reveal-fade editorial-panel" style="transition-delay: 0.90s">
+            <img alt="Mobility Ritual" class="ritual-panel-image" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"/>
+            <div class="ritual-panel-overlay"></div>
+            <div class="ritual-panel-base">
+              <span class="ritual-panel-index">Ritual 02</span>
+              <h3 class="ritual-panel-title font-head">Mobility</h3>
+            </div>
+            <div class="ritual-panel-detail">
+              <div class="ritual-panel-line"></div>
+              <p class="ritual-panel-detail-title font-head">Mobility Ritual</p>
+              <p class="ritual-panel-detail-text">
+                Guided recovery movement focused on opening the body, restoring range, and releasing built-up tension through slower, deliberate, intentional motion.
+              </p>
+              <div class="ritual-panel-tags">
+                <span>Guided Stretch</span>
+                <span>Restore Range</span>
+                <span>Recovery Flow</span>
+              </div>
+            </div>
+          </article>
+          <!-- PANEL 03 -->
+          <article class="ritual-panel group reveal-fade editorial-panel" style="transition-delay: 1.10s">
+            <img alt="Breath Reset" class="ritual-panel-image" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80"/>
+            <div class="ritual-panel-overlay"></div>
+            <div class="ritual-panel-base">
+              <span class="ritual-panel-index">Ritual 03</span>
+              <h3 class="ritual-panel-title font-head">Breath</h3>
+            </div>
+            <div class="ritual-panel-detail">
+              <div class="ritual-panel-line"></div>
+              <p class="ritual-panel-detail-title font-head">Breath Reset</p>
+              <p class="ritual-panel-detail-text">
+                Breath-led downregulation sessions that help quiet mental overload, settle the nervous system, and create a more grounded transition back into the day.
+              </p>
+              <div class="ritual-panel-tags">
+                <span>Breathwork</span>
+                <span>Nervous System</span>
+                <span>Reset</span>
+              </div>
+            </div>
+          </article>
+          <!-- PANEL 04 -->
+          <article class="ritual-panel group reveal-fade editorial-panel" style="transition-delay: 1.30s">
+            <img alt="Recovery Membership" class="ritual-panel-image" src="https://images.unsplash.com/photo-1600573472591-ee6981cf81f0?w=800&q=80"/>
+            <div class="ritual-panel-overlay"></div>
+            <div class="ritual-panel-base">
+              <span class="ritual-panel-index">Ritual 04</span>
+              <h3 class="ritual-panel-title font-head">Membership</h3>
+            </div>
+            <div class="ritual-panel-detail">
+              <div class="ritual-panel-line"></div>
+              <p class="ritual-panel-detail-title font-head">Recovery Membership</p>
+              <p class="ritual-panel-detail-text">
+                A recurring rhythm of restoration with flexible access to Stillpoint's core experiences, so recovery becomes part of how you live, train, and perform.
+              </p>
+              <div class="ritual-panel-tags">
+                <span>Monthly Rhythm</span>
+                <span>Priority Booking</span>
+                <span>Flexible Access</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STUDIO EXPERIENCE — Light Section (Stillpoint)
+       ============================================================ -->
+  <section class="studio-section" id="studio-experience">
+    <div class="studio-shell">
+      <div class="studio-frame">
+        <div class="studio-grid">
+          <div class="studio-copy">
+            <div>
+              <p class="studio-kicker reveal-fade" style="transition-delay: 0s;">The studio experience</p>
+              <h2 class="studio-title font-head reveal-trigger">
+                <span class="reveal-line" style="transition-delay: 0.1s;">A space designed</span>
+                <span class="reveal-line" style="transition-delay: 0.24s;">to slow the body</span>
+                <span class="reveal-line" style="transition-delay: 0.38s;">before it restores it.</span>
+              </h2>
+              <p class="studio-text reveal-para" style="transition-delay: 0.5s;">
+                Stillpoint is built as a recovery environment, not just a treatment menu. Material warmth, quieter lighting, and intentional pacing are designed to help the nervous system settle before the rituals even begin.
+              </p>
+              <div class="studio-note reveal-fade" style="transition-delay: 0.62s;">
+                Every element is there to reduce friction — from arrival to exhale — so the experience feels restorative, architectural, and easy to return to.
+              </div>
+            </div>
+            <div class="studio-points">
+              <div class="studio-point reveal-fade" style="transition-delay: 0.72s;">
+                <span class="studio-point-index">01</span>
+                <p class="studio-point-text">
+                  Quiet materiality, warm surfaces, and softer light create an immediate downshift in pace.
+                </p>
+              </div>
+              <div class="studio-point reveal-fade" style="transition-delay: 0.80s;">
+                <span class="studio-point-index">02</span>
+                <p class="studio-point-text">
+                  Thermal, movement, and breath rituals are arranged to feel sequential, not overwhelming.
+                </p>
+              </div>
+              <div class="studio-point reveal-fade" style="transition-delay: 0.88s;">
+                <span class="studio-point-index">03</span>
+                <p class="studio-point-text">
+                  The space is structured to feel private, elevated, and calm enough to support repeat recovery.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="studio-media">
+            <div class="studio-main-card reveal-img">
+              <img alt="Stillpoint studio interior" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"/>
+              <div class="studio-main-label">Designed environment</div>
+            </div>
+            <div class="studio-subgrid">
+              <article class="studio-subcard reveal-fade" style="transition-delay: 0.76s;">
+                <span class="studio-subcard-eyebrow">01 / Material warmth</span>
+                <h3 class="studio-subcard-title font-head">Material warmth</h3>
+                <p class="studio-subcard-text">
+                  Natural stone, soft plaster, warm oak, and muted detail help the studio feel restorative before any ritual begins.
+                </p>
+              </article>
+              <article class="studio-subcard reveal-fade" style="transition-delay: 0.98s;">
+                <span class="studio-subcard-eyebrow">02 / Calm sequencing</span>
+                <h3 class="studio-subcard-title font-head">Calm sequencing</h3>
+                <p class="studio-subcard-text">
+                  The experience is paced to move from arrival into recovery with less noise, less friction, and more intention.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 2 — TYPOGRAPHY
+       ============================================================ -->
+  <section id="typography" class="ds-shell ds-section-gap">
+    <div class="ds-frame ds-frame--dark relative">
+      <div class="bg-mesh"></div>
+      <div class="bg-noise"></div>
+      <div class="bg-glow-orb bg-glow-orb--bronze" style="width: 350px; height: 350px; top: -15%; left: 20%;"></div>
+
+      <div class="z-2">
+        <div class="section-eyebrow reveal-fade editorial-eyebrow">
+          <span class="eyebrow-line"></span>
+          Typography
+        </div>
+
+        <h2 class="section-title reveal-para">Type Scale & Font System</h2>
+        <p class="section-desc reveal-para mb-48" style="transition-delay: 0.15s;">
+          Four carefully paired font families: <strong style="color: var(--text);">Cormorant Garamond</strong> for editorial headings,
+          <strong style="color: var(--text);">Instrument Sans</strong> for UI headings,
+          <strong style="color: var(--text);">Onest</strong> for body text, and
+          <strong style="color: var(--text);">JetBrains Mono</strong> for code and metadata.
+        </p>
+
+        <div class="type-specimen">
+          <!-- Font families showcase -->
+          <div class="mb-32 reveal-fade" style="transition-delay: 0.1s;">
+            <div class="type-caption mb-16">Font Families</div>
+            <div class="flex flex-col gap-20">
+              <div style="font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 400; color: var(--text); line-height: 1.2;">
+                Cormorant Garamond <span style="font-style: italic;">Italic</span>
+                <span class="type-meta" style="display: block; margin-left: 0; margin-top: 4px;">Primary Serif &mdash; 300, 400, 500, 600, 700</span>
+              </div>
+              <div style="font-family: 'Instrument Sans', sans-serif; font-size: 30px; font-weight: 600; color: var(--text); line-height: 1.2;">
+                Instrument Sans Semibold
+                <span class="type-meta" style="display: block; margin-left: 0; margin-top: 4px;">UI Headings &mdash; 400, 500, 600, 700</span>
+              </div>
+              <div style="font-family: 'Onest', sans-serif; font-size: 22px; font-weight: 400; color: var(--text-soft); line-height: 1.4;">
+                Onest Regular &mdash; the calm voice of body copy
+                <span class="type-meta" style="display: block; margin-left: 0; margin-top: 4px;">Body Sans &mdash; 300, 400, 500, 600, 700</span>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 400; color: var(--sage); line-height: 1.4;">
+                JetBrains Mono &mdash; const precision = true;
+                <span class="type-meta" style="display: block; margin-left: 0; margin-top: 4px;">Monospace &mdash; 300, 400, 500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full type scale -->
+          <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.2s;">Type Scale</div>
+
+          <div class="reveal-seq" style="transition-delay: 0.25s;">
+            <div class="type-row">
+              <span class="type-label">H1</span>
+              <span class="type-sample type-h1">Elegant Presence</span>
+              <span class="type-meta">Cormorant / 400 / 64px / 1.05 / -0.02em</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.3s;">
+            <div class="type-row">
+              <span class="type-label">H2</span>
+              <span class="type-sample type-h2">Quiet Authority</span>
+              <span class="type-meta">Cormorant / 400 / 48px / 1.1 / -0.01em</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.35s;">
+            <div class="type-row">
+              <span class="type-label">H3</span>
+              <span class="type-sample type-h3">Structured Clarity</span>
+              <span class="type-meta">Instrument / 600 / 32px / 1.15 / -0.005em</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.4s;">
+            <div class="type-row">
+              <span class="type-label">H4</span>
+              <span class="type-sample type-h4">Purposeful Detail</span>
+              <span class="type-meta">Instrument / 600 / 24px / 1.2</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.45s;">
+            <div class="type-row">
+              <span class="type-label">H5</span>
+              <span class="type-sample type-h5">Functional Weight</span>
+              <span class="type-meta">Onest / 600 / 18px / 1.3</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.5s;">
+            <div class="type-row">
+              <span class="type-label">H6</span>
+              <span class="type-sample type-h6">System Label</span>
+              <span class="type-meta">Onest / 600 / 15px / 1.35 / 0.06em / UPPER</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.55s;">
+            <div class="type-row">
+              <span class="type-label">Body LG</span>
+              <span class="type-sample type-body-lg">Expressive narratives with generous breathing room and warmth.</span>
+              <span class="type-meta">Onest / 400 / 18px / 1.65</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.6s;">
+            <div class="type-row">
+              <span class="type-label">Body</span>
+              <span class="type-sample type-body">The standard voice for paragraphs, descriptions, and interface text.</span>
+              <span class="type-meta">Onest / 400 / 15px / 1.6</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.65s;">
+            <div class="type-row">
+              <span class="type-label">Body SM</span>
+              <span class="type-sample type-body-sm">Secondary details, helper text, and supplementary information.</span>
+              <span class="type-meta">Onest / 400 / 13px / 1.55</span>
+            </div>
+          </div>
+
+          <div class="reveal-seq" style="transition-delay: 0.7s;">
+            <div class="type-row">
+              <span class="type-label">Caption</span>
+              <span class="type-sample type-caption" style="text-transform: uppercase;">Metadata &middot; Labels &middot; System</span>
+              <span class="type-meta">JetBrains / 400 / 11px / 1.4 / 0.04em / UPPER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 3 — COLOR SYSTEM
+       ============================================================ -->
+  <section id="colors" class="ds-shell ds-section-gap">
+    <div class="ds-frame ds-frame--dark relative">
+      <div class="bg-mesh"></div>
+      <div class="bg-noise"></div>
+      <div class="bg-glow-orb bg-glow-orb--sage" style="width: 400px; height: 400px; top: -10%; right: 10%;"></div>
+
+      <div class="z-2">
+        <div class="section-eyebrow reveal-fade editorial-eyebrow">
+          <span class="eyebrow-line"></span>
+          Color System
+        </div>
+
+        <h2 class="section-title reveal-para">Tokens & Semantic Palette</h2>
+        <p class="section-desc reveal-para mb-48" style="transition-delay: 0.15s;">
+          A warm, muted palette rooted in earth tones. Every color serves a semantic purpose
+          with carefully calibrated opacity variants for layered depth.
+        </p>
+
+        <!-- Primary Colors -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.2s;">Core Palette</div>
+        <div class="color-grid mb-48 reveal-fade" style="transition-delay: 0.25s;">
+          <div class="color-card">
+            <div class="color-swatch" style="background: #0d0f10;"></div>
+            <div class="color-info">
+              <div class="color-name">Background</div>
+              <div class="color-value">HEX #0d0f10<br/>RGB 13, 15, 16<br/>HSL 200, 10%, 6%</div>
+              <span class="color-role">Neutral</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #171a1c;"></div>
+            <div class="color-info">
+              <div class="color-name">Surface</div>
+              <div class="color-value">HEX #171a1c<br/>RGB 23, 26, 28<br/>HSL 204, 10%, 10%</div>
+              <span class="color-role">Neutral</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #e7e3da;"></div>
+            <div class="color-info">
+              <div class="color-name">Text</div>
+              <div class="color-value">HEX #e7e3da<br/>RGB 231, 227, 218<br/>HSL 42, 24%, 88%</div>
+              <span class="color-role">Primary text</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #a9b1ac;"></div>
+            <div class="color-info">
+              <div class="color-name">Text Soft</div>
+              <div class="color-value">HEX #a9b1ac<br/>RGB 169, 177, 172<br/>HSL 143, 5%, 68%</div>
+              <span class="color-role">Secondary text</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #a88a6d;"></div>
+            <div class="color-info">
+              <div class="color-name">Bronze</div>
+              <div class="color-value">HEX #a88a6d<br/>RGB 168, 138, 109<br/>HSL 30, 26%, 54%</div>
+              <span class="color-role">Primary accent</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #8ea596;"></div>
+            <div class="color-info">
+              <div class="color-name">Sage</div>
+              <div class="color-value">HEX #8ea596<br/>RGB 142, 165, 150<br/>HSL 141, 11%, 60%</div>
+              <span class="color-role">Secondary accent</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback Colors -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.3s;">Feedback & Status</div>
+        <div class="color-grid mb-48 reveal-fade" style="transition-delay: 0.35s;">
+          <div class="color-card">
+            <div class="color-swatch" style="background: #6ecf8e;"></div>
+            <div class="color-info">
+              <div class="color-name">Success</div>
+              <div class="color-value">HEX #6ecf8e<br/>RGB 110, 207, 142</div>
+              <span class="color-role">Feedback</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #e5c76b;"></div>
+            <div class="color-info">
+              <div class="color-name">Warning</div>
+              <div class="color-value">HEX #e5c76b<br/>RGB 229, 199, 107</div>
+              <span class="color-role">Feedback</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #e07474;"></div>
+            <div class="color-info">
+              <div class="color-name">Error</div>
+              <div class="color-value">HEX #e07474<br/>RGB 224, 116, 116</div>
+              <span class="color-role">Feedback</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #7ab8e0;"></div>
+            <div class="color-info">
+              <div class="color-name">Info</div>
+              <div class="color-value">HEX #7ab8e0<br/>RGB 122, 184, 224</div>
+              <span class="color-role">Feedback</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Light mode tokens -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.4s;">Light Mode Tokens</div>
+        <div class="color-grid mb-48 reveal-fade" style="transition-delay: 0.45s;">
+          <div class="color-card">
+            <div class="color-swatch" style="background: #efece6;"></div>
+            <div class="color-info">
+              <div class="color-name">Paper</div>
+              <div class="color-value">HEX #efece6<br/>RGB 239, 236, 230</div>
+              <span class="color-role">Light background</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #e8e3db;"></div>
+            <div class="color-info">
+              <div class="color-name">Paper 2</div>
+              <div class="color-value">HEX #e8e3db<br/>RGB 232, 227, 219</div>
+              <span class="color-role">Light surface</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #2d2a26;"></div>
+            <div class="color-info">
+              <div class="color-name">Ink</div>
+              <div class="color-value">HEX #2d2a26<br/>RGB 45, 42, 38</div>
+              <span class="color-role">Dark text</span>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #5f5850;"></div>
+            <div class="color-info">
+              <div class="color-name">Ink Soft</div>
+              <div class="color-value">HEX #5f5850<br/>RGB 95, 88, 80</div>
+              <span class="color-role">Muted text</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gradients -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.5s;">Gradients</div>
+        <div class="gradient-row reveal-fade" style="transition-delay: 0.55s;">
+          <div class="gradient-card" style="background: linear-gradient(180deg, rgba(168,138,109,0.96), rgba(139,113,88,0.96));">
+            <span class="gradient-label">Bronze CTA</span>
+          </div>
+          <div class="gradient-card" style="background: linear-gradient(135deg, #a88a6d, #d4b896, #8ea596);">
+            <span class="gradient-label">Bronze to Sage</span>
+          </div>
+          <div class="gradient-card" style="background: linear-gradient(180deg, rgba(23,26,28,0.92), rgba(14,16,17,0.98));">
+            <span class="gradient-label">Surface Depth</span>
+          </div>
+          <div class="gradient-card" style="background: linear-gradient(90deg, rgba(168,138,109,0), rgba(168,138,109,0.74), rgba(168,138,109,0));">
+            <span class="gradient-label">Divider Glow</span>
+          </div>
+          <div class="gradient-card" style="background: linear-gradient(180deg, #efece6, #e8e3db);">
+            <span class="gradient-label">Paper Light</span>
+          </div>
+          <div class="gradient-card" style="background: radial-gradient(circle at 50% 30%, rgba(168,138,109,0.15), transparent 60%), var(--bg);">
+            <span class="gradient-label">Ambient Glow</span>
+          </div>
+        </div>
+
+        <!-- Opacity variants -->
+        <div class="type-caption mb-16 mt-48 reveal-fade" style="transition-delay: 0.6s;">Bronze Opacity Scale</div>
+        <div class="flex gap-8 flex-wrap reveal-fade" style="transition-delay: 0.65s;">
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.08); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--muted);">8%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.14); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--muted);">14%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.20); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--muted);">20%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.30); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--muted);">30%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.45); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--muted);">45%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.60); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--muted);">60%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.75); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--muted);">75%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,0.90); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:var(--text);">90%</span></div>
+          <div style="width: 60px; height: 50px; border-radius: 8px; background: rgba(168,138,109,1.0); display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;"><span class="font-mono" style="font-size:9px; color:#fff;">100%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 4 — UI COMPONENTS
+       ============================================================ -->
+  <section id="components" class="ds-shell ds-section-gap">
+    <div class="ds-frame ds-frame--dark relative">
+      <div class="bg-mesh"></div>
+      <div class="bg-noise"></div>
+      <div class="bg-glow-orb bg-glow-orb--bronze" style="width: 450px; height: 450px; bottom: -15%; right: 15%;"></div>
+
+      <div class="z-2">
+        <div class="section-eyebrow reveal-fade editorial-eyebrow">
+          <span class="eyebrow-line"></span>
+          Components
+        </div>
+
+        <h2 class="section-title reveal-para">UI Building Blocks</h2>
+        <p class="section-desc reveal-para mb-48" style="transition-delay: 0.15s;">
+          Every component includes hover states, transitions, and mouse-follow effects.
+          Designed for dark and light surfaces.
+        </p>
+
+        <!-- BUTTONS -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.2s;">Buttons</div>
+        <div class="flex flex-wrap gap-16 items-center mb-48 reveal-fade" style="transition-delay: 0.25s;">
+          <button class="btn-primary">
+            Primary Action
+            <iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon>
+          </button>
+          <button class="btn-secondary">
+            Secondary
+            <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+          </button>
+          <button class="btn-text">
+            Text Link
+            <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+          </button>
+          <button class="btn-icon">
+            <iconify-icon icon="solar:arrow-right-up-linear" width="18"></iconify-icon>
+          </button>
+          <button class="btn-primary btn-disabled">
+            Disabled
+          </button>
+        </div>
+
+        <!-- Light mode buttons -->
+        <div style="background: var(--paper); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 48px;" class="reveal-fade" style="transition-delay: 0.3s;">
+          <div class="type-caption mb-16" style="color: var(--ink-soft);">Light Mode Buttons</div>
+          <div class="flex flex-wrap gap-16 items-center">
+            <button class="btn-primary btn-primary--light">
+              Primary Action
+              <iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon>
+            </button>
+            <button class="btn-secondary btn-secondary--light">
+              Secondary
+              <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+            </button>
+            <button class="btn-text" style="color: var(--ink);">
+              Text Link
+              <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- INPUTS -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.3s;">Form Inputs</div>
+        <div class="grid-2 mb-48 reveal-fade" style="transition-delay: 0.35s;">
+          <div>
+            <div class="input-group">
+              <label class="input-label">Full Name</label>
+              <input type="text" class="input-field" placeholder="Enter your name..." />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Email Address</label>
+              <input type="email" class="input-field" placeholder="hello@example.com" />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Message</label>
+              <textarea class="input-field" placeholder="Write something thoughtful..."></textarea>
+            </div>
+          </div>
+          <div style="background: var(--paper); border-radius: var(--radius-lg); padding: 24px;">
+            <div class="type-caption mb-16" style="color: var(--ink-soft);">Light Mode Inputs</div>
+            <div class="input-group">
+              <label class="input-label" style="color: var(--ink-soft);">Full Name</label>
+              <input type="text" class="input-field input-field--light" placeholder="Enter your name..." />
+            </div>
+            <div class="input-group">
+              <label class="input-label" style="color: var(--ink-soft);">Email</label>
+              <input type="email" class="input-field input-field--light" placeholder="hello@example.com" />
+            </div>
+          </div>
+        </div>
+
+        <!-- BADGES -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.4s;">Badges & Tags</div>
+        <div class="flex flex-wrap gap-12 mb-48 reveal-fade" style="transition-delay: 0.45s;">
+          <span class="badge badge--bronze"><span class="badge-dot"></span>Bronze</span>
+          <span class="badge badge--sage"><span class="badge-dot"></span>Sage</span>
+          <span class="badge badge--success"><span class="badge-dot"></span>Active</span>
+          <span class="badge badge--warning">Pending</span>
+          <span class="badge badge--error">Critical</span>
+          <span class="badge badge--info">New Feature</span>
+        </div>
+
+        <!-- CARDS -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.5s;">Cards</div>
+        <div class="grid-3 mb-48">
+          <div class="demo-card flashlight-card reveal-seq" style="transition-delay: 0.55s;">
+            <div style="overflow: hidden; border-radius: var(--radius-md); margin-bottom: 20px;">
+              <img class="demo-card-image" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Architecture" style="margin-bottom: 0;"/>
+            </div>
+            <div class="demo-card-title">Quiet Architecture</div>
+            <div class="demo-card-text">Minimalist spaces designed for contemplation and presence.</div>
+            <div class="mt-16">
+              <button class="btn-text">
+                Explore <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+              </button>
+            </div>
+          </div>
+          <div class="demo-card flashlight-card reveal-seq" style="transition-delay: 0.65s;">
+            <div style="overflow: hidden; border-radius: var(--radius-md); margin-bottom: 20px;">
+              <img class="demo-card-image" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Interior" style="margin-bottom: 0;"/>
+            </div>
+            <div class="demo-card-title">Material Poetry</div>
+            <div class="demo-card-text">Natural textures creating dialogues between earth and space.</div>
+            <div class="mt-16">
+              <button class="btn-text">
+                Discover <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+              </button>
+            </div>
+          </div>
+          <div class="demo-card flashlight-card reveal-seq" style="transition-delay: 0.75s;">
+            <div style="overflow: hidden; border-radius: var(--radius-md); margin-bottom: 20px;">
+              <img class="demo-card-image" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Wellness" style="margin-bottom: 0;"/>
+            </div>
+            <div class="demo-card-title">Ritual Space</div>
+            <div class="demo-card-text">Environments that honor the ceremony of daily living.</div>
+            <div class="mt-16">
+              <button class="btn-text">
+                Experience <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE CARDS -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.5s;">Feature Cards</div>
+        <div class="grid-4 mb-48">
+          <div class="feature-card reveal-seq" style="transition-delay: 0.55s;">
+            <div class="feature-icon">
+              <iconify-icon icon="solar:palette-round-linear" width="22"></iconify-icon>
+            </div>
+            <div class="type-h5" style="margin-bottom: 8px;">Tokens</div>
+            <div class="type-body-sm">Systematic color, type, and spacing primitives.</div>
+          </div>
+          <div class="feature-card reveal-seq" style="transition-delay: 0.65s;">
+            <div class="feature-icon">
+              <iconify-icon icon="solar:layers-linear" width="22"></iconify-icon>
+            </div>
+            <div class="type-h5" style="margin-bottom: 8px;">Components</div>
+            <div class="type-body-sm">Composable UI blocks with built-in interactions.</div>
+          </div>
+          <div class="feature-card reveal-seq" style="transition-delay: 0.75s;">
+            <div class="feature-icon">
+              <iconify-icon icon="solar:stars-minimalistic-linear" width="22"></iconify-icon>
+            </div>
+            <div class="type-h5" style="margin-bottom: 8px;">Motion</div>
+            <div class="type-body-sm">Scroll reveals, hovers, and ambient animations.</div>
+          </div>
+          <div class="feature-card reveal-seq" style="transition-delay: 0.85s;">
+            <div class="feature-icon">
+              <iconify-icon icon="solar:accessibility-linear" width="22"></iconify-icon>
+            </div>
+            <div class="type-h5" style="margin-bottom: 8px;">Accessible</div>
+            <div class="type-body-sm">WCAG AA contrast with focus-visible states.</div>
+          </div>
+        </div>
+
+        <!-- TOOLTIPS -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.5s;">Tooltips</div>
+        <div class="flex flex-wrap gap-24 mb-48 reveal-fade" style="transition-delay: 0.55s;">
+          <div class="tooltip-wrapper">
+            <button class="btn-secondary">Hover me</button>
+            <div class="tooltip">This is a tooltip</div>
+          </div>
+          <div class="tooltip-wrapper">
+            <button class="btn-icon">
+              <iconify-icon icon="solar:info-circle-linear" width="18"></iconify-icon>
+            </button>
+            <div class="tooltip">More information</div>
+          </div>
+          <div class="tooltip-wrapper">
+            <span class="badge badge--bronze">
+              <iconify-icon icon="solar:star-bold" width="12"></iconify-icon>
+              Featured
+            </span>
+            <div class="tooltip">Premium content</div>
+          </div>
+        </div>
+
+        <!-- FAQ / ACCORDION -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.5s;">Accordion / FAQ</div>
+        <div class="reveal-fade" style="transition-delay: 0.55s; max-width: 700px;">
+          <div class="faq-item active" data-category="general">
+            <button class="faq-question">
+              What design principles guide this system?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                This system is built on three pillars: quiet luxury, intentional motion, and semantic clarity. Every element serves both aesthetic and functional purpose, creating interfaces that feel considered rather than decorated.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item" data-category="general">
+            <button class="faq-question">
+              How are animations triggered?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Scroll-triggered reveals use IntersectionObserver with a 12% threshold. Elements use staggered delays via inline <code style="font-family: 'JetBrains Mono'; font-size: 12px; background: rgba(168,138,109,0.12); padding: 2px 6px; border-radius: 4px;">transition-delay</code> for orchestrated entrances. Hover effects use CSS transitions with custom cubic-bezier easing.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item" data-category="general">
+            <button class="faq-question">
+              What icon set is used?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                The system uses the <strong>Solar</strong> icon set from Iconify, rendered as web components via <code style="font-family: 'JetBrains Mono'; font-size: 12px; background: rgba(168,138,109,0.12); padding: 2px 6px; border-radius: 4px;">&lt;iconify-icon&gt;</code>. Linear weight with 1.5 stroke width for consistency.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL DEMO -->
+        <div class="type-caption mb-16 mt-48 reveal-fade" style="transition-delay: 0.5s;">Modal</div>
+        <div class="reveal-fade" style="transition-delay: 0.55s;">
+          <button class="btn-primary" id="openModal">
+            Open Modal
+            <iconify-icon icon="solar:window-frame-linear" width="16"></iconify-icon>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal overlay -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" style="position: relative;">
+      <button class="modal-close" id="closeModal">
+        <iconify-icon icon="solar:close-circle-linear" width="20"></iconify-icon>
+      </button>
+      <div style="text-align: center;">
+        <div style="width: 56px; height: 56px; border-radius: 16px; background: rgba(168,138,109,0.12); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+          <iconify-icon icon="solar:check-circle-bold" width="28" style="color: var(--bronze);"></iconify-icon>
+        </div>
+        <h3 class="type-h4" style="margin-bottom: 12px;">Confirmation</h3>
+        <p class="type-body" style="margin-bottom: 28px;">This is a modal dialog with backdrop blur, scale transition, and overlay animation.</p>
+        <div class="flex gap-12 justify-center">
+          <button class="btn-secondary" id="cancelModal">Cancel</button>
+          <button class="btn-primary">
+            Confirm
+            <iconify-icon icon="solar:check-circle-linear" width="16"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 5 — ICONS
+       ============================================================ -->
+  <section id="icons" class="ds-shell ds-section-gap">
+    <div class="ds-frame ds-frame--dark relative">
+      <div class="bg-mesh"></div>
+      <div class="bg-noise"></div>
+      <div class="bg-glow-orb bg-glow-orb--sage" style="width: 300px; height: 300px; top: -10%; left: 30%;"></div>
+
+      <div class="z-2">
+        <div class="section-eyebrow reveal-fade editorial-eyebrow">
+          <span class="eyebrow-line"></span>
+          Iconography
+        </div>
+
+        <h2 class="section-title reveal-para">Solar Icon Set</h2>
+        <p class="section-desc reveal-para mb-48" style="transition-delay: 0.15s;">
+          Clean linear icons from the Solar family via Iconify. 1.5px stroke weight,
+          consistent 24px grid. Hover to see interaction color.
+        </p>
+
+        <div class="icon-grid reveal-fade" style="transition-delay: 0.2s;">
+          <div class="icon-cell">
+            <iconify-icon icon="solar:arrow-right-up-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">arrow-right-up</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:arrow-right-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">arrow-right</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:hamburger-menu-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">menu</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:close-circle-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">close</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:check-circle-bold" width="24"></iconify-icon>
+            <span class="icon-cell-label">check</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:star-bold" width="24"></iconify-icon>
+            <span class="icon-cell-label">star</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:star-fall-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">star-fall</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:asterisk-bold-duotone" width="24"></iconify-icon>
+            <span class="icon-cell-label">asterisk</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:shield-check-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">shield-check</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:heart-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">heart</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:palette-round-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">palette</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:layers-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">layers</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:stars-minimalistic-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">stars</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:accessibility-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">a11y</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:info-circle-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">info</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:window-frame-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">window</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:letter-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">letter</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:phone-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">phone</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:map-point-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">map-point</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:camera-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">camera</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:lock-keyhole-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">lock</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:tag-price-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">tag-price</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:clock-circle-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">clock</span>
+          </div>
+          <div class="icon-cell">
+            <iconify-icon icon="solar:cpu-linear" width="24"></iconify-icon>
+            <span class="icon-cell-label">cpu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 6 — ANIMATIONS
+       ============================================================ -->
+  <section id="animations" class="ds-shell ds-section-gap">
+    <div class="ds-frame ds-frame--dark relative">
+      <div class="bg-mesh"></div>
+      <div class="bg-noise"></div>
+      <div class="bg-particles" id="animParticles"></div>
+      <div class="bg-glow-orb bg-glow-orb--bronze" style="width: 500px; height: 500px; top: 20%; left: -10%;"></div>
+
+      <div class="z-2">
+        <div class="section-eyebrow reveal-fade editorial-eyebrow">
+          <span class="eyebrow-line"></span>
+          Motion
+        </div>
+
+        <h2 class="section-title reveal-para">Animation Library</h2>
+        <p class="section-desc reveal-para mb-48" style="transition-delay: 0.15s;">
+          Ambient, reveal, and interaction animations. All use the signature
+          <code class="font-mono" style="font-size: 12px; background: rgba(168,138,109,0.12); padding: 2px 8px; border-radius: 4px; color: var(--sage);">cubic-bezier(0.16, 1, 0.3, 1)</code>
+          easing for organic deceleration.
+        </p>
+
+        <!-- Animation previews -->
+        <div class="anim-grid mb-48">
+          <div class="anim-card reveal-seq" style="transition-delay: 0.2s;">
+            <div class="anim-card-title">Float</div>
+            <div class="anim-preview"><div class="anim-preview-dot"></div></div>
+            <div class="anim-card-desc">Gentle vertical oscillation for ambient elements.</div>
+          </div>
+          <div class="anim-card reveal-seq" style="transition-delay: 0.3s;">
+            <div class="anim-card-title">Sonar</div>
+            <div class="anim-preview"><div class="anim-preview-dot"></div></div>
+            <div class="anim-card-desc">Expanding ring pulse for attention indicators.</div>
+          </div>
+          <div class="anim-card reveal-seq" style="transition-delay: 0.4s;">
+            <div class="anim-card-title">Breathe</div>
+            <div class="anim-preview"><div class="anim-preview-dot"></div></div>
+            <div class="anim-card-desc">Scale + opacity loop for background imagery.</div>
+          </div>
+          <div class="anim-card reveal-seq" style="transition-delay: 0.5s;">
+            <div class="anim-card-title">Rotate</div>
+            <div class="anim-preview"><div class="anim-preview-dot"></div></div>
+            <div class="anim-card-desc">Continuous rotation for loading and spinners.</div>
+          </div>
+          <div class="anim-card reveal-seq" style="transition-delay: 0.6s;">
+            <div class="anim-card-title">Shimmer</div>
+            <div class="anim-preview"><div class="anim-preview-dot"></div></div>
+            <div class="anim-card-desc">Gradient sweep for skeleton loading states.</div>
+          </div>
+          <div class="anim-card reveal-seq" style="transition-delay: 0.7s;">
+            <div class="anim-card-title">Border Glow</div>
+            <div class="anim-preview"><div class="anim-preview-dot"></div></div>
+            <div class="anim-card-desc">Pulsing border color for active/focus states.</div>
+          </div>
+        </div>
+
+        <!-- Reveal animations demo -->
+        <div class="type-caption mb-16 reveal-fade" style="transition-delay: 0.5s;">Scroll Reveal Classes</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md); text-align: center;" class="reveal-fade" style="transition-delay: 0.55s;">
+            <div class="font-mono" style="font-size: 11px; color: var(--bronze); margin-bottom: 8px;">.reveal-fade</div>
+            <div class="type-body-sm">Fade + translateY(12px)</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md); text-align: center;" class="reveal-para" style="transition-delay: 0.65s;">
+            <div class="font-mono" style="font-size: 11px; color: var(--bronze); margin-bottom: 8px;">.reveal-para</div>
+            <div class="type-body-sm">Fade + translateY(40px)</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md); text-align: center;" class="reveal-scale" style="transition-delay: 0.75s;">
+            <div class="font-mono" style="font-size: 11px; color: var(--bronze); margin-bottom: 8px;">.reveal-scale</div>
+            <div class="type-body-sm">Fade + scale(0.9)</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md); text-align: center;" class="reveal-seq" style="transition-delay: 0.85s;">
+            <div class="font-mono" style="font-size: 11px; color: var(--bronze); margin-bottom: 8px;">.reveal-seq</div>
+            <div class="type-body-sm">Staggered cards (34px)</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md); text-align: center;" class="reveal-img" style="transition-delay: 0.95s;">
+            <div class="font-mono" style="font-size: 11px; color: var(--bronze); margin-bottom: 8px;">.reveal-img</div>
+            <div class="type-body-sm">Scale(1.05) to 1.01</div>
+          </div>
+        </div>
+
+        <!-- Easing reference -->
+        <div class="type-caption mb-16 mt-48 reveal-fade" style="transition-delay: 0.5s;">Easing Curves</div>
+        <div class="grid-3 reveal-fade" style="transition-delay: 0.55s;">
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md);">
+            <div class="font-mono" style="font-size: 11px; color: var(--sage); margin-bottom: 6px;">Primary</div>
+            <div class="font-mono" style="font-size: 12px; color: var(--text);">cubic-bezier(0.16, 1, 0.3, 1)</div>
+            <div class="type-body-sm mt-8">Aggressive ease-out. Used for all reveals.</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md);">
+            <div class="font-mono" style="font-size: 11px; color: var(--sage); margin-bottom: 6px;">Interaction</div>
+            <div class="font-mono" style="font-size: 12px; color: var(--text);">ease 220ms</div>
+            <div class="type-body-sm mt-8">Fast and responsive. Used for hovers.</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid var(--border-dark); border-radius: var(--radius-md);">
+            <div class="font-mono" style="font-size: 11px; color: var(--sage); margin-bottom: 6px;">Ambient</div>
+            <div class="font-mono" style="font-size: 12px; color: var(--text);">ease-in-out 8-20s</div>
+            <div class="type-body-sm mt-8">Slow and dreamlike. Glow orbs, mesh, breathe.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="ds-shell ds-section-gap" style="padding-bottom: 48px;">
+    <div class="ds-frame ds-frame--dark relative" style="padding: 48px 60px;">
+      <div class="bg-noise"></div>
+
+      <div class="z-2 flex justify-between items-center flex-wrap gap-24">
+        <div>
+          <div class="nav-logo" style="margin-bottom: 6px;">AURA</div>
+          <div class="type-body-sm">Design System v2.0 &mdash; Built with stillness in mind.</div>
+        </div>
+        <div class="flex gap-12">
+          <a href="#" class="btn-icon" style="width: 36px; height: 36px;">
+            <iconify-icon icon="solar:camera-linear" width="16"></iconify-icon>
+          </a>
+          <a href="#" class="btn-icon" style="width: 36px; height: 36px;">
+            <iconify-icon icon="solar:letter-linear" width="16"></iconify-icon>
+          </a>
+          <a href="#" class="btn-icon" style="width: 36px; height: 36px;">
+            <iconify-icon icon="solar:map-point-linear" width="16"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+  (function () {
+
+    /* --------------------------------------------------
+       1. Intersection Observer — Scroll Reveal System
+       -------------------------------------------------- */
+    const revealEls = document.querySelectorAll(
+      '.reveal, .reveal-trigger, .reveal-para, .reveal-fade, .reveal-img, .reveal-seq, .reveal-scale'
+    );
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+
+    /* --------------------------------------------------
+       2. Mouse-follow flashlight on cards
+       -------------------------------------------------- */
+    document.querySelectorAll('.flashlight-card, .demo-card, .method-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+
+    /* --------------------------------------------------
+       3. FAQ Accordion
+       -------------------------------------------------- */
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      if (item.classList.contains('active')) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+
+      btn.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        faqItems.forEach(other => {
+          other.classList.remove('active');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        if (!isActive) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+
+    /* --------------------------------------------------
+       4. Modal
+       -------------------------------------------------- */
+    const overlay = document.getElementById('modalOverlay');
+    const openBtn = document.getElementById('openModal');
+    const closeBtn = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelModal');
+
+    function openModal() { overlay.classList.add('is-active'); }
+    function closeModal() { overlay.classList.remove('is-active'); }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+
+    /* --------------------------------------------------
+       5. Particle Generator
+       -------------------------------------------------- */
+    function createParticles(containerId, count) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.width = (1 + Math.random() * 2) + 'px';
+        p.style.height = p.style.width;
+        p.style.animationDuration = (8 + Math.random() * 16) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    }
+
+    createParticles('heroParticles', 30);
+    createParticles('animParticles', 20);
+
+
+    /* --------------------------------------------------
+       6. Hero reveal on load
+       -------------------------------------------------- */
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        const hero = document.getElementById('heroReveal');
+        if (hero) hero.classList.add('is-revealed');
+      }, 200);
+    });
+
+  })();
+  </script>
+
+</body>
+</html>
